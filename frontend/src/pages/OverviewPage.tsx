@@ -229,14 +229,14 @@ export function OverviewPage() {
                   </Button>
                 }
               />
-              <div className="flex flex-col items-center gap-4 px-4 py-4 sm:flex-row">
+              <div className="flex flex-col items-center gap-4 px-4 py-4 sm:flex-row lg:flex-col">
                 <ScoreRing score={health.score} grade={health.grade} />
-                <div className="w-full flex-1 space-y-2.5">
+                <div className="w-full min-w-0 flex-1 space-y-2.5">
                   {health.components.map((component) => (
                     <div key={component.key}>
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-400">{component.label}</span>
-                        <span className="font-mono tabular-nums text-slate-300">
+                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="min-w-0 text-slate-400">{component.label}</span>
+                        <span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-slate-300">
                           {component.value.toFixed(1)}
                           <span className="ml-1 text-slate-600">×{(component.weight * 100).toFixed(0)}%</span>
                         </span>
@@ -259,14 +259,14 @@ export function OverviewPage() {
               </div>
             </Panel>
 
-            <Panel className="lg:col-span-7">
+            <Panel className="lg:col-span-7 flex flex-col">
               <PanelHeader
                 title="Arrival, throughput & dispatch"
                 description="Seven-day operational pulse from the live event ledger."
                 icon={<Activity size={15} />}
                 action={<ChartLegend items={[{ label: "Arrivals", color: CHART_COLORS.cyan }, { label: "Throughput", color: CHART_COLORS.blue }, { label: "Dispatches", color: CHART_COLORS.violet }]} />}
               />
-              <div className="h-[214px] px-2 pb-3 pt-4">
+              <div className="min-h-[214px] flex-1 px-2 pb-3 pt-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={chartData} margin={{ top: 4, right: 12, left: -14, bottom: 0 }}>
                     <defs>
