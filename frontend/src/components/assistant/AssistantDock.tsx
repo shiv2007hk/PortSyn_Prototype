@@ -10,7 +10,7 @@ interface Turn {
   id: number;
   role: "user" | "assistant";
   content: string;
-  meta?: Pick<AssistantReply, "mode" | "facts" | "data_note">;
+  meta?: Pick<AssistantReply, "mode" | "facts">;
 }
 
 const WELCOME =
@@ -22,7 +22,7 @@ export function AssistantDock() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ llm_configured: boolean; mode: string; suggestions: string[]; note: string } | null>(null);
   const [turns, setTurns] = useState<Turn[]>([
-    { id: 0, role: "assistant", content: WELCOME, meta: { mode: "rules", facts: [], data_note: "Read-only assistant." } },
+    { id: 0, role: "assistant", content: WELCOME, meta: { mode: "rules", facts: [] } },
   ]);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -52,7 +52,7 @@ export function AssistantDock() {
       const reply = await api.assistant.chat(message, history);
       setTurns((current) => [
         ...current,
-        { id: id + 1, role: "assistant", content: reply.answer, meta: { mode: reply.mode, facts: reply.facts, data_note: reply.data_note } },
+        { id: id + 1, role: "assistant", content: reply.answer, meta: { mode: reply.mode, facts: reply.facts } },
       ]);
     } catch (error) {
       setTurns((current) => [
@@ -61,7 +61,7 @@ export function AssistantDock() {
           id: id + 1,
           role: "assistant",
           content: error instanceof Error ? `I could not reach the operations API: ${error.message}` : "I could not reach the operations API.",
-          meta: { mode: "rules", facts: [], data_note: "No data was returned." },
+          meta: { mode: "rules", facts: [] },
         },
       ]);
     } finally {
@@ -143,9 +143,6 @@ export function AssistantDock() {
                         </span>
                       ))}
                     </div>
-                  ) : null}
-                  {turn.role === "assistant" && turn.meta?.data_note ? (
-                    <div className="mt-2 font-mono text-3xs uppercase tracking-[0.06em] text-slate-600">{turn.meta.data_note}</div>
                   ) : null}
                 </div>
                 {turn.role === "user" ? (
