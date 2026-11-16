@@ -174,20 +174,20 @@ export function OptimizerPage() {
             <div className="divide-y divide-line/60">
               {history.data.items.map((row) => (
                 <div key={row.id} className="flex items-center gap-3 px-4 py-2.5">
-                  <span className="flex h-7 min-w-12 items-center justify-center rounded border border-line bg-ink-900/60 px-1 font-mono text-[10px] text-slate-300">
+                  <span className="flex h-7 min-w-12 items-center justify-center rounded border border-line bg-ink-900/60 px-1 font-mono text-[10px] text-slate-700 dark:text-slate-300">
                     {row.resource_code}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 text-[12px] text-slate-300">
+                    <div className="flex items-center gap-2 text-[12px] text-slate-700 dark:text-slate-300">
                       <span>{row.kind}</span>
-                      <span className="text-slate-700">·</span>
-                      <span className="font-mono text-[11px] text-slate-500">{row.ship_code}</span>
-                      {row.source === "override" ? <Badge className="border-amber-500/30 bg-amber-500/10 text-amber-300">override</Badge> : null}
+                      <span className="text-slate-400 dark:text-slate-600">·</span>
+                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{row.ship_code}</span>
+                      {row.source === "override" ? <Badge className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300">override</Badge> : null}
                     </div>
-                    <p className="truncate text-[10.5px] text-slate-600">{row.explanation ?? "Optimizer decision"}</p>
+                    <p className="truncate text-[10.5px] text-slate-500 dark:text-slate-400">{row.explanation ?? "Optimizer decision"}</p>
                   </div>
-                  <span className="font-mono text-2xs tabular-nums text-cyan-300">{row.score.toFixed(0)}</span>
-                  <span className="w-16 text-right font-mono text-3xs text-slate-600">{fmtDateTime(row.created_at).split(" · ")[1]}</span>
+                  <span className="font-mono text-2xs tabular-nums text-marine-600 dark:text-cyan-300 font-semibold">{row.score.toFixed(0)}</span>
+                  <span className="w-16 text-right font-mono text-3xs text-slate-500 dark:text-slate-400">{fmtDateTime(row.created_at).split(" · ")[1]}</span>
                 </div>
               ))}
             </div>

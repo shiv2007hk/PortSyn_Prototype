@@ -88,20 +88,21 @@ export function AssistantDock() {
       </button>
 
       {open ? (
-        <div className="fixed inset-x-3 bottom-3 z-40 flex h-[min(620px,calc(100vh-96px))] flex-col overflow-hidden rounded-panel border border-line bg-ink-850 shadow-float backdrop-blur-md sm:left-auto sm:right-6 sm:bottom-6 sm:w-[400px]">
-          <div className="flex items-center justify-between border-b border-line px-5 py-3.5 bg-ink-900/40">
+        <div className="fixed inset-x-3 bottom-3 z-50 flex h-[min(640px,calc(100dvh-24px))] max-h-[85vh] flex-col overflow-hidden rounded-2xl border border-line bg-ink-850 shadow-float backdrop-blur-md sm:inset-x-auto sm:right-6 sm:bottom-6 sm:h-[600px] sm:w-[420px] transition-all">
+          {/* Header */}
+          <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3 bg-ink-900/50">
             <div className="flex items-center gap-3">
               <LogoMark size={28} />
               <div>
                 <div className="flex items-center gap-2 font-display text-[14px] font-bold text-slate-100">
                   Operations Assistant
-                  <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">
-                    {status?.llm_configured ? "LLM" : "Rules"}
+                  <Badge className="border-marine-500/25 bg-marine-500/10 text-marine-600 dark:text-cyan-400 font-semibold text-[10px] px-1.5 py-0.5">
+                    {status?.llm_configured ? "LLM" : "Rules Engine"}
                   </Badge>
                 </div>
-                <div className="mt-0.5 flex items-center gap-1.5 font-sans text-[11px] text-slate-400">
-                  <ShieldCheck size={12} className="text-emerald-500" />
-                  Read-only · Grounded in live DB
+                <div className="mt-0.5 flex items-center gap-1.5 font-sans text-[11px] text-slate-500 dark:text-slate-400">
+                  <ShieldCheck size={12} className="text-emerald-500 shrink-0" />
+                  <span>Read-only · Grounded in live DB</span>
                 </div>
               </div>
             </div>
@@ -115,49 +116,50 @@ export function AssistantDock() {
             </button>
           </div>
 
-          <div className="flex-1 space-y-3.5 overflow-y-auto scroll-thin p-4">
+          {/* Conversation Area */}
+          <div className="flex-1 min-h-0 space-y-3.5 overflow-y-auto overscroll-contain p-4 scroll-thin">
             {turns.map((turn) => (
               <div key={turn.id} className={cn("flex gap-2.5", turn.role === "user" ? "justify-end" : "justify-start")}>
                 {turn.role === "assistant" ? (
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-ink-800">
-                    <Bot size={14} className="text-marine-500" />
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-ink-800 text-marine-500">
+                    <Bot size={15} />
                   </span>
                 ) : null}
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap shadow-sm",
+                    "max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed break-words whitespace-pre-wrap shadow-sm",
                     turn.role === "user"
                       ? "bg-marine-500 text-white font-medium"
-                      : "border border-line bg-ink-800 text-slate-200",
+                      : "border border-line bg-ink-800 text-slate-800 dark:text-slate-200",
                   )}
                 >
                   {turn.content}
                   {turn.role === "assistant" && turn.meta?.facts?.length ? (
-                    <div className="mt-2 flex flex-wrap gap-1.5 border-t border-line pt-2">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-line/60 pt-2">
                       {turn.meta.facts.map((fact) => (
                         <span
                           key={`${fact.label}-${fact.value}`}
-                          className="rounded border border-line bg-ink-900/60 px-1.5 py-0.5 font-mono text-3xs text-slate-400"
+                          className="rounded border border-line bg-ink-900/70 px-1.5 py-0.5 font-mono text-3xs text-slate-600 dark:text-slate-400"
                         >
-                          {fact.label}: <span className="text-slate-200">{fact.value}</span>
+                          {fact.label}: <span className="font-semibold text-slate-800 dark:text-slate-200">{fact.value}</span>
                         </span>
                       ))}
                     </div>
                   ) : null}
                 </div>
                 {turn.role === "user" ? (
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded bg-marine-600/25 font-mono text-3xs text-marine-300">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded bg-marine-600/20 font-mono text-3xs font-semibold text-marine-600 dark:text-marine-300">
                     PM
                   </span>
                 ) : null}
               </div>
             ))}
             {busy ? (
-              <div className="flex items-center gap-2 text-[11px] text-slate-500">
+              <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                 <span className="flex gap-1">
-                  <span className="h-1 w-1 animate-pulse rounded-full bg-cyan-400" />
-                  <span className="h-1 w-1 animate-pulse rounded-full bg-cyan-400 [animation-delay:120ms]" />
-                  <span className="h-1 w-1 animate-pulse rounded-full bg-cyan-400 [animation-delay:240ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-marine-500 dark:bg-cyan-400" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-marine-500 dark:bg-cyan-400 [animation-delay:150ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-marine-500 dark:bg-cyan-400 [animation-delay:300ms]" />
                 </span>
                 Reading operational snapshot…
               </div>
@@ -165,25 +167,33 @@ export function AssistantDock() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="border-t border-line px-3 py-2.5">
-            <div className="mb-2 flex gap-1.5 overflow-x-auto no-scrollbar">
-              {(status?.suggestions ?? ["Which docks are available?", "Which trucks are ready?"]).slice(0, 3).map((suggestion) => (
+          {/* Bottom Controls / Suggestions / Warning / Input */}
+          <div className="shrink-0 border-t border-line bg-ink-900/30 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2.5">
+            {/* Suggestion Chips */}
+            <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto scroll-thin">
+              {(status?.suggestions ?? ["Which docks are available?", "Which trucks are ready?", "Container bottlenecks?"]).map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"
                   onClick={() => send(suggestion)}
-                  className="shrink-0 rounded-full border border-line bg-ink-800 px-2.5 py-1 text-[10.5px] text-slate-400 transition-colors hover:border-cyan-400/30 hover:text-slate-200"
+                  className="rounded-full border border-line bg-ink-800 px-2.5 py-1 text-[11px] text-slate-600 dark:text-slate-300 transition-colors hover:border-marine-500/40 hover:bg-ink-700 hover:text-slate-900 dark:hover:text-white"
                 >
                   {suggestion}
                 </button>
               ))}
             </div>
+
+            {/* Warning Banner */}
             {status && !status.llm_configured ? (
-              <div className="mb-2 flex items-start gap-1.5 rounded border border-amber-500/20 bg-amber-500/[0.05] px-2 py-1.5 text-[10.5px] leading-relaxed text-amber-200/80">
-                <MessageSquare size={11} className="mt-0.5 shrink-0" />
-                No LLM key configured — grounded rules engine active. Answers still come from live data.
+              <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-50 px-2.5 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-200">
+                <MessageSquare size={13} className="mt-0.5 shrink-0 text-amber-700 dark:text-amber-400" />
+                <span>
+                  <strong>No LLM key configured</strong> — grounded rules engine active. Answers still come directly from live database tables.
+                </span>
               </div>
             ) : null}
+
+            {/* Input Form */}
             <form
               className="flex items-center gap-2"
               onSubmit={(event) => {
@@ -195,10 +205,18 @@ export function AssistantDock() {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about berths, trucks, containers…"
-                className="field h-9 flex-1"
+                className="field h-9 flex-1 min-w-0 text-xs px-3 rounded-lg placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 maxLength={1000}
               />
-              <Button type="submit" variant="primary" size="icon" loading={busy} disabled={!input.trim()} aria-label="Send message">
+              <Button
+                type="submit"
+                variant="primary"
+                size="icon"
+                loading={busy}
+                disabled={!input.trim()}
+                aria-label="Send message"
+                className="h-9 w-9 shrink-0 rounded-lg shadow-sm"
+              >
                 {busy ? null : <Send size={14} />}
               </Button>
             </form>

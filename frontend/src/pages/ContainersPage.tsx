@@ -237,28 +237,28 @@ function ContainerDetailPanel({ code, onClose }: { code: string | null; onClose:
                 <p className="font-mono text-3xs text-slate-600">Departure {fmtDateTime(data.dispatch.scheduled_departure)}</p>
               </div>
             ) : (
-              <p className="mt-1 text-[10.5px] leading-relaxed text-slate-600">No dispatch linked yet. Ready-for-dispatch boxes can join an outbound manifest.</p>
+              <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">No dispatch linked yet. Ready-for-dispatch boxes can join an outbound manifest.</p>
             )}
           </div>
         </TabsContent>
 
         <TabsContent value="timeline" className="mt-0 p-3.5">
           {data.history.length === 0 ? (
-            <p className="rounded border border-dashed border-line px-2.5 py-4 text-[11px] text-slate-600">No transitions recorded yet.</p>
+            <p className="rounded border border-dashed border-line px-2.5 py-4 text-[11px] text-slate-500 dark:text-slate-400">No transitions recorded yet.</p>
           ) : (
             <ol className="relative space-y-2.5 border-l border-line/70 pl-3">
               {data.history.map((row, index) => (
                 <li key={`${row.ts}-${index}`} className="relative">
                   <span className="absolute -left-[16.5px] top-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70" />
                   <div className="flex items-start justify-between gap-2">
-                    <span className="text-[11.5px] text-slate-300">
+                    <span className="text-[11.5px] text-slate-600 dark:text-slate-300">
                       {row.from_status ? `${row.from_status.replace(/_/g, " ")} → ` : "created as "}
-                      <span className="text-slate-100">{row.to_status.replace(/_/g, " ")}</span>
+                      <span className="text-slate-900 dark:text-slate-100 font-medium">{row.to_status.replace(/_/g, " ")}</span>
                     </span>
-                    <span className="shrink-0 font-mono text-3xs text-slate-600">{fmtTime(row.ts)}</span>
+                    <span className="shrink-0 font-mono text-3xs text-slate-500 dark:text-slate-400">{fmtTime(row.ts)}</span>
                   </div>
-                  {row.note ? <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{row.note}</p> : null}
-                  <span className="font-mono text-3xs uppercase tracking-[0.06em] text-slate-700">{row.actor}</span>
+                  {row.note ? <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-600 dark:text-slate-400">{row.note}</p> : null}
+                  <span className="font-mono text-3xs uppercase tracking-[0.06em] text-slate-400 dark:text-slate-500">{row.actor}</span>
                 </li>
               ))}
             </ol>
@@ -270,8 +270,8 @@ function ContainerDetailPanel({ code, onClose }: { code: string | null; onClose:
             <div className="rounded border border-line bg-white p-2">
               <img src={api.containers.qrUrl(container.code)} alt={`QR label for ${container.code}`} className="h-40 w-40" />
             </div>
-            <p className="font-mono text-3xs uppercase tracking-[0.1em] text-slate-600">PORTSYNC · {container.code}</p>
-            <a href={api.containers.qrUrl(container.code)} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[10.5px] text-cyan-300 hover:text-cyan-200">
+            <p className="font-mono text-3xs uppercase tracking-[0.1em] text-slate-500 dark:text-slate-400">PORTSYNC · {container.code}</p>
+            <a href={api.containers.qrUrl(container.code)} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-[10.5px] text-marine-600 hover:text-marine-700 dark:text-cyan-300 dark:hover:text-cyan-200">
               Open SVG <ExternalLink size={11} />
             </a>
           </div>
@@ -280,11 +280,11 @@ function ContainerDetailPanel({ code, onClose }: { code: string | null; onClose:
             <div className="micro-label flex items-center gap-1.5"><ShipIcon size={11} /> Vessel source</div>
             {data.ship.code ? (
               <div className="mt-1 text-[11.5px]">
-                <div className="font-mono text-slate-200">{data.ship.code}</div>
-                <div className="text-slate-500">{data.ship.name}</div>
+                <div className="font-mono text-slate-800 dark:text-slate-200">{data.ship.code}</div>
+                <div className="text-slate-600 dark:text-slate-400">{data.ship.name}</div>
               </div>
             ) : (
-              <p className="mt-1 text-[10.5px] text-slate-600">No vessel source recorded.</p>
+              <p className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">No vessel source recorded.</p>
             )}
           </div>
         </TabsContent>
@@ -342,68 +342,71 @@ export function ContainersPage() {
         meta={
           <>
             <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">{fmtNumber(totals.total)} tracked boxes</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">{totals.moving} in transit · {totals.yard} stored · {totals.critical} critical</span>
+            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">{totals.moving} in transit · {totals.yard} stored · {totals.critical} critical</span>
           </>
         }
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center rounded-xl border border-line bg-ink-800/80 p-1 shadow-sm">
-              <button
-                type="button"
-                onClick={() => setViewMode("grid")}
-                title="Responsive Grid View"
-                className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-sans text-xs font-semibold transition-all",
-                  viewMode === "grid"
-                    ? "bg-ink-850 text-marine-600 dark:text-marine-400 shadow-sm"
-                    : "text-slate-400 hover:text-slate-100"
-                )}
-              >
-                <LayoutGrid size={13} />
-                <span>Grid</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("board")}
-                title="Kanban Board View"
-                className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-sans text-xs font-semibold transition-all",
-                  viewMode === "board"
-                    ? "bg-ink-850 text-marine-600 dark:text-marine-400 shadow-sm"
-                    : "text-slate-400 hover:text-slate-100"
-                )}
-              >
-                <Columns3 size={13} />
-                <span>Kanban</span>
-              </button>
-            </div>
-
-            <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <Input placeholder="Search code or destination..." value={search} onChange={(event) => setSearch(event.target.value)} className="h-9 w-52 pl-9 text-xs" />
-            </div>
-
-            {viewMode === "grid" ? (
-              <Select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-9 w-40 text-xs">
-                <option value="">All statuses</option>
-                {CONTAINER_COLUMNS.map((col) => (
-                  <option key={col.status} value={col.status}>{col.label}</option>
-                ))}
-              </Select>
-            ) : null}
-
-            <Select value={priority} onChange={(event) => setPriority(event.target.value)} className="h-9 w-32 text-xs">
-              <option value="">All priorities</option>
-              {["critical", "high", "normal", "low"].map((value) => <option key={value} value={value}>{value}</option>)}
-            </Select>
-
-            <Select value={shipCode} onChange={(event) => setShipCode(event.target.value)} className="h-9 w-36 text-xs">
-              <option value="">All vessels</option>
-              {(ships.data?.items ?? []).map((ship) => <option key={ship.code} value={ship.code}>{ship.code}</option>)}
-            </Select>
-          </div>
-        }
       />
+
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-ink-850 p-3 shadow-panel">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center rounded-xl border border-line bg-ink-800/80 p-1 shadow-sm">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              title="Responsive Grid View"
+              className={cn(
+                "flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-sans text-xs font-semibold transition-all",
+                viewMode === "grid"
+                  ? "bg-ink-850 text-marine-600 dark:text-marine-400 shadow-sm"
+                  : "text-slate-400 hover:text-slate-100"
+              )}
+            >
+              <LayoutGrid size={13} />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("board")}
+              title="Kanban Board View"
+              className={cn(
+                "flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-sans text-xs font-semibold transition-all",
+                viewMode === "board"
+                  ? "bg-ink-850 text-marine-600 dark:text-marine-400 shadow-sm"
+                  : "text-slate-400 hover:text-slate-100"
+              )}
+            >
+              <Columns3 size={13} />
+              <span>Kanban</span>
+            </button>
+          </div>
+
+          <div className="relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Input placeholder="Search code or destination..." value={search} onChange={(event) => setSearch(event.target.value)} className="h-9 w-56 pl-9 text-xs" />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {viewMode === "grid" ? (
+            <Select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-9 w-40 text-xs">
+              <option value="">All statuses</option>
+              {CONTAINER_COLUMNS.map((col) => (
+                <option key={col.status} value={col.status}>{col.label}</option>
+              ))}
+            </Select>
+          ) : null}
+
+          <Select value={priority} onChange={(event) => setPriority(event.target.value)} className="h-9 w-32 text-xs">
+            <option value="">All priorities</option>
+            {["critical", "high", "normal", "low"].map((value) => <option key={value} value={value}>{value}</option>)}
+          </Select>
+
+          <Select value={shipCode} onChange={(event) => setShipCode(event.target.value)} className="h-9 w-36 text-xs">
+            <option value="">All vessels</option>
+            {(ships.data?.items ?? []).map((ship) => <option key={ship.code} value={ship.code}>{ship.code}</option>)}
+          </Select>
+        </div>
+      </div>
 
       <WorkspaceSplit
         aside={
@@ -497,10 +500,10 @@ export function ContainersPage() {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/60 pt-2">
-          <p className="font-mono text-3xs uppercase tracking-[0.06em] text-slate-600">
+          <p className="font-mono text-3xs uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
             {board.data?.truncated ? "Board truncated at 500 containers — use filters to narrow." : `Showing ${allContainers.length} matching container boxes.`}
           </p>
-          <p className="flex items-center gap-1.5 text-[10.5px] text-slate-600">
+          <p className="flex items-center gap-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">
             <WarehouseIcon size={12} /> Delivered requires a completed dispatch manifest.
           </p>
         </div>
@@ -548,28 +551,28 @@ function ContainerCard({ container, active, onOpen }: { container: Container; ac
       </div>
 
       {/* Cargo & Specs */}
-      <div className="flex items-center gap-1.5 text-[10.5px] text-slate-400">
-        <ContainerIcon size={11} className="shrink-0 text-slate-500" />
+      <div className="flex items-center gap-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">
+        <ContainerIcon size={11} className="shrink-0 text-slate-400 dark:text-slate-500" />
         <span className="capitalize">{container.cargo_type}</span>
-        <span className="text-slate-600">·</span>
+        <span className="text-slate-400 dark:text-slate-600">·</span>
         <span className="font-mono text-[10px]">{container.weight_t}t</span>
         {container.ship_code ? (
           <>
-            <span className="text-slate-600">·</span>
-            <span className="truncate font-mono text-[10px] text-slate-300">{container.ship_code}</span>
+            <span className="text-slate-400 dark:text-slate-600">·</span>
+            <span className="truncate font-mono text-[10px] text-slate-700 dark:text-slate-300">{container.ship_code}</span>
           </>
         ) : null}
       </div>
 
       {/* Location */}
-      <div className="flex items-center gap-1 text-[10px] text-slate-400">
-        <MapPin size={10} className="shrink-0 text-slate-500" />
+      <div className="flex items-center gap-1 text-[10px] text-slate-500 dark:text-slate-400">
+        <MapPin size={10} className="shrink-0 text-slate-400 dark:text-slate-500" />
         <span className="truncate">{container.location || "Terminal Yard"}</span>
       </div>
 
       {/* Footer: Destination + Action / Wait Indicator */}
       <div className="flex items-center justify-between border-t border-line/50 pt-1 text-3xs">
-        <span className="truncate font-mono text-slate-500" title={container.destination}>
+        <span className="truncate font-mono text-slate-500 dark:text-slate-400" title={container.destination}>
           → {container.destination}
         </span>
         {container.waiting_hours != null && container.waiting_hours > 12 ? (

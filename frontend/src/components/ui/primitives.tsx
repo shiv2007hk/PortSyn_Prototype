@@ -180,9 +180,9 @@ export function EmptyState({
 }) {
   return (
     <div className={cn("flex flex-col items-center justify-center gap-2 px-6 py-10 text-center", className)}>
-      {icon ? <div className="mb-1 text-slate-600">{icon}</div> : null}
-      <p className="font-display text-[13px] font-medium text-slate-300">{title}</p>
-      {description ? <p className="max-w-sm text-xs leading-relaxed text-slate-500">{description}</p> : null}
+      {icon ? <div className="mb-1 text-slate-400 dark:text-slate-500">{icon}</div> : null}
+      <p className="font-display text-[13px] font-medium text-slate-800 dark:text-slate-200">{title}</p>
+      {description ? <p className="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">{description}</p> : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
@@ -224,10 +224,10 @@ export function Divider({ className }: { className?: string }) {
 
 export function InlineNote({ tone = "info", children }: { tone?: "info" | "warning" | "critical" | "success"; children: ReactNode }) {
   const tones = {
-    info: "border-sky-500/20 bg-sky-500/[0.06] text-sky-200/80",
-    warning: "border-amber-500/25 bg-amber-500/[0.06] text-amber-200/90",
-    critical: "border-red-500/25 bg-red-500/[0.06] text-red-200/90",
-    success: "border-emerald-500/25 bg-emerald-500/[0.06] text-emerald-200/90",
+    info: "border-sky-500/30 bg-sky-50 text-sky-900 dark:bg-sky-500/10 dark:text-sky-200 dark:border-sky-500/25",
+    warning: "border-amber-500/30 bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200 dark:border-amber-500/25",
+    critical: "border-red-500/30 bg-red-50 text-red-900 dark:bg-red-500/10 dark:text-red-200 dark:border-red-500/25",
+    success: "border-emerald-500/30 bg-emerald-50 text-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-200 dark:border-emerald-500/25",
   };
   return <div className={cn("rounded-md border px-3 py-2 text-[11.5px] leading-relaxed", tones[tone])}>{children}</div>;
 }

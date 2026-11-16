@@ -23,12 +23,12 @@
 
     --slate-50: 15 28 48;       /* Primary text #0F1C30 */
     --slate-100: 25 42 66;      /* Headings & key titles */
-    --slate-200: 45 68 94;
-    --slate-300: 64 88 114;     /* Secondary text */
-    --slate-400: 92 116 142;    /* Supporting labels */
-    --slate-500: 122 144 168;   /* Muted metadata */
-    --slate-600: 148 168 188;
-    --slate-700: 180 196 212;
+    --slate-200: 38 58 82;
+    --slate-300: 55 77 102;     /* Secondary text */
+    --slate-400: 75 99 125;     /* Supporting labels - high contrast in light mode */
+    --slate-500: 100 124 150;   /* Muted metadata */
+    --slate-600: 130 152 174;
+    --slate-700: 165 184 204;
 
     --marine-300: 59 130 246;
     --marine-400: 37 99 235;

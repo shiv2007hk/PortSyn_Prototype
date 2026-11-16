@@ -37,7 +37,7 @@ export function AppShell() {
         />
         <div className={cn("transition-[padding] duration-200", collapsed ? "lg:pl-[76px]" : "lg:pl-[260px]")}>
           <Topbar onMenu={() => setSidebarOpen(true)} />
-          <main className="mx-auto w-full max-w-[1640px] px-4 pb-20 pt-6 lg:px-8">
+          <main className="mx-auto w-full max-w-[1640px] px-4 pb-32 pt-6 lg:px-8 min-w-0 flex-1">
             <Outlet />
           </main>
         </div>

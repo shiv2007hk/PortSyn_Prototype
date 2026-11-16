@@ -40,7 +40,7 @@ function ResourceRow({ label, resource }: { label: string; resource: ScoredResou
     return (
       <div className="flex items-center justify-between rounded border border-line bg-ink-900/40 px-2.5 py-2">
         <span className="micro-label">{label}</span>
-        <span className="text-[11px] text-slate-600">not required</span>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">not required</span>
       </div>
     );
   }
@@ -48,13 +48,13 @@ function ResourceRow({ label, resource }: { label: string; resource: ScoredResou
     <div className="rounded border border-line bg-ink-900/40 px-2.5 py-2">
       <div className="flex items-center justify-between gap-2">
         <span className="micro-label">{label}</span>
-        <span className="font-mono text-[11px] tabular-nums text-slate-300">{resource.code}</span>
+        <span className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-slate-300 font-medium">{resource.code}</span>
       </div>
       <div className="mt-1.5">
         <DiffBar value={resource.score} tone={resource.score >= 80 ? "green" : resource.score >= 60 ? "cyan" : "amber"} />
       </div>
       {resource.warnings?.length ? (
-        <p className="mt-1 text-[10.5px] leading-snug text-amber-300/80">{resource.warnings.join(" · ")}</p>
+        <p className="mt-1 text-[10.5px] leading-snug text-amber-700 dark:text-amber-300/90">{resource.warnings.join(" · ")}</p>
       ) : null}
     </div>
   );
@@ -68,10 +68,10 @@ function Breakdown({ rows, title }: { rows: ScoredResource["breakdown"]; title: 
       <div className="space-y-1.5">
         {rows.map((row) => (
           <div key={row.key} className="grid grid-cols-[minmax(0,1fr)_44px_40px_46px] items-center gap-2 text-[11px]">
-            <span className="truncate text-slate-400">{row.label}</span>
-            <span className="text-right font-mono tabular-nums text-slate-300">{row.value.toFixed(0)}</span>
-            <span className="text-right font-mono text-3xs tabular-nums text-slate-600">×{row.weight.toFixed(2)}</span>
-            <span className="text-right font-mono tabular-nums text-cyan-300/90">{row.contribution.toFixed(1)}</span>
+            <span className="truncate text-slate-600 dark:text-slate-400">{row.label}</span>
+            <span className="text-right font-mono tabular-nums text-slate-800 dark:text-slate-300 font-medium">{row.value.toFixed(0)}</span>
+            <span className="text-right font-mono text-3xs tabular-nums text-slate-500 dark:text-slate-400">×{row.weight.toFixed(2)}</span>
+            <span className="text-right font-mono tabular-nums text-marine-600 dark:text-cyan-300 font-semibold">{row.contribution.toFixed(1)}</span>
           </div>
         ))}
       </div>
@@ -239,15 +239,15 @@ export function RecommendationView({
           <div>
             <div className="micro-label mb-1.5">Rejected by hard constraints / scoring</div>
             {recommendation.rejected.length === 0 ? (
-              <p className="text-[11px] text-slate-600">No resource was excluded.</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">No resource was excluded.</p>
             ) : (
               <div className="space-y-1">
                 {recommendation.rejected.slice(0, 6).map((row, index) => (
                   <div key={`${row.kind}-${row.code}-${index}`} className="flex items-start gap-2 text-[11px] leading-snug">
-                    <XCircle size={12} className="mt-0.5 shrink-0 text-red-400/70" />
-                    <span className="text-slate-500">
-                      <span className="font-mono text-slate-400">{row.code}</span>
-                      <span className="mx-1 text-slate-700">·</span>
+                    <XCircle size={12} className="mt-0.5 shrink-0 text-red-500 dark:text-red-400/80" />
+                    <span className="text-slate-600 dark:text-slate-400">
+                      <span className="font-mono text-slate-800 dark:text-slate-300 font-medium">{row.code}</span>
+                      <span className="mx-1 text-slate-400 dark:text-slate-600">·</span>
                       {row.reason}
                     </span>
                   </div>
@@ -266,15 +266,15 @@ export function RecommendationView({
                 )),
               )}
               {Object.values(recommendation.alternatives).every((rows) => !rows?.length) ? (
-                <span className="text-[11px] text-slate-600">No scored alternatives.</span>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">No scored alternatives.</span>
               ) : null}
             </div>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-slate-600">{recommendation.expected_impact.note}</p>
+            <p className="mt-2 text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">{recommendation.expected_impact.note}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3">
-          <div className="space-y-0.5 text-[10.5px] text-slate-600">
+          <div className="space-y-0.5 text-[10.5px] text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-2">
               <AlertTriangle size={12} />
               Scoring weights · operator-configurable, persisted
