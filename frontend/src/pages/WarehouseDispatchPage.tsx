@@ -331,26 +331,26 @@ export function WarehouseDispatchPage() {
   const storage = warehouses.data?.items ?? [];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Operations · storage & outbound"
-        title="Warehouse & dispatch"
-        description="Capacity is a hard constraint, not a warning. Receive containers into storage, stage outbound manifests for road or rail, and complete deliveries with a full lifecycle record."
+        eyebrow="Operations · Storage & Outbound Logistics"
+        title="Warehouse & Dispatch"
+        description="Enforced capacity constraints, container slotting across zones, staged road/rail outbound manifests, and real-time dispatch clearance."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">{fmtNumber(summary.occupancy_teu)} / {fmtNumber(summary.capacity_teu)} TEU</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">{summary.above_threshold ?? 0} above threshold · {summary.operational ?? 0} operational</span>
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">{fmtNumber(summary.occupancy_teu)} / {fmtNumber(summary.capacity_teu)} TEU</Badge>
+            <span className="font-sans text-xs text-slate-400">{summary.above_threshold ?? 0} above threshold · {summary.operational ?? 0} operational</span>
           </>
         }
-        actions={<Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}><Truck size={13} /> Create dispatch</Button>}
+        actions={<Button variant="primary" size="sm" onClick={() => setCreateOpen(true)}><Truck size={14} /> Create dispatch</Button>}
       />
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-5">
-        <KpiTile label="Total capacity" value={fmtNumber(summary.capacity_teu)} unit="TEU" hint="all storage zones" icon={<WarehouseIcon size={14} />} />
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-5">
+        <KpiTile label="Total capacity" value={fmtNumber(summary.capacity_teu)} unit="TEU" hint="All storage zones" icon={<WarehouseIcon size={14} />} />
         <KpiTile label="Occupied" value={fmtNumber(summary.occupancy_teu)} unit="TEU" hint={`${summary.occupancy_pct ?? 0}% utilised`} icon={<Boxes size={14} />} tone="amber" />
-        <KpiTile label="Available" value={fmtNumber(summary.available_teu)} unit="TEU" hint="free for receipt" icon={<PackageCheck size={14} />} tone="green" />
+        <KpiTile label="Available" value={fmtNumber(summary.available_teu)} unit="TEU" hint="Free for receipt" icon={<PackageCheck size={14} />} tone="green" />
         <KpiTile label="Open dispatches" value={fmtNumber((dispatchSummary.pending ?? 0) + (dispatchSummary.scheduled ?? 0))} hint={`${dispatchSummary.in_transit ?? 0} in transit`} icon={<Truck size={14} />} tone="cyan" />
-        <KpiTile label="Completed" value={fmtNumber(dispatchSummary.completed)} hint="outbound manifests" icon={<TrainFront size={14} />} tone="green" />
+        <KpiTile label="Completed" value={fmtNumber(dispatchSummary.completed)} hint="Outbound manifests" icon={<TrainFront size={14} />} tone="green" />
       </div>
 
       <Tabs defaultValue="storage">

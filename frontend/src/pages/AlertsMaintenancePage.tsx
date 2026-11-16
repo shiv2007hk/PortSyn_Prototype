@@ -186,31 +186,31 @@ export function AlertsMaintenancePage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Intelligence · exceptions & upkeep"
-        title="Alerts & maintenance"
-        description="Rule-based alerts across congestion, equipment, fuel, storage and dispatch — plus a transparent risk register that recommends service windows. Nothing here claims to predict a failure."
+        eyebrow="Intelligence · Exceptions & Fleet Health"
+        title="Alerts & Maintenance"
+        description="Rule-based operational exception detection across berths, cranes, container queues, yard capacity, and dispatches — paired with proactive maintenance scheduling."
         meta={
           <>
-            <Badge className="border-red-500/25 bg-red-500/10 text-red-300">{summary.data?.active ?? 0} active</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">{summary.data?.acknowledged ?? 0} acknowledged · {summary.data?.resolved ?? 0} resolved</span>
+            <Badge className="border-red-500/25 bg-red-500/10 text-red-600 dark:text-red-400 font-semibold">{summary.data?.active ?? 0} active</Badge>
+            <span className="font-sans text-xs text-slate-400">{summary.data?.acknowledged ?? 0} acknowledged · {summary.data?.resolved ?? 0} resolved</span>
           </>
         }
         actions={
           <Button variant="secondary" size="sm" loading={scan.isPending} onClick={() => scan.mutate()}>
-            <BellRing size={13} /> Run alert scan
+            <BellRing size={14} /> Run alert scan
           </Button>
         }
       />
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
         <KpiTile label="Active alerts" value={fmtNumber(summary.data?.active)} icon={<BellRing size={14} />} tone="red" />
-        <KpiTile label="Critical" value={fmtNumber(summary.data?.critical)} hint="active only" icon={<AlertTriangle size={14} />} tone="red" />
-        <KpiTile label="Warnings" value={fmtNumber(summary.data?.warning)} hint="active only" icon={<AlertTriangle size={14} />} tone="amber" />
-        <KpiTile label="Acknowledged" value={fmtNumber(summary.data?.acknowledged)} hint="owner assigned" icon={<CheckCircle2 size={14} />} tone="cyan" />
-        <KpiTile label="Open tasks" value={fmtNumber(maintenance.data?.summary.open_tasks)} hint="scheduled / in progress" icon={<Wrench size={14} />} tone="amber" />
-        <KpiTile label="High-risk assets" value={fmtNumber(riskBuckets.critical)} hint="advisory register" icon={<Gauge size={14} />} tone="red" />
+        <KpiTile label="Critical alerts" value={fmtNumber(summary.data?.critical)} hint="Requires action" icon={<AlertTriangle size={14} />} tone="red" />
+        <KpiTile label="Warnings" value={fmtNumber(summary.data?.warning)} hint="Advisory state" icon={<AlertTriangle size={14} />} tone="amber" />
+        <KpiTile label="Acknowledged" value={fmtNumber(summary.data?.acknowledged)} hint="Owner assigned" icon={<CheckCircle2 size={14} />} tone="cyan" />
+        <KpiTile label="Open tasks" value={fmtNumber(maintenance.data?.summary.open_tasks)} hint="In service register" icon={<Wrench size={14} />} tone="amber" />
+        <KpiTile label="High-risk assets" value={fmtNumber(riskBuckets.critical)} hint="Advisory index" icon={<Gauge size={14} />} tone="red" />
       </div>
 
       <Tabs defaultValue="alerts">

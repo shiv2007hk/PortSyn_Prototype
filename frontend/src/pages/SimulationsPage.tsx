@@ -118,25 +118,25 @@ export function SimulationsPage() {
   const worst = useMemo(() => comparison.filter((row) => row.delta !== 0).slice(0, 4), [comparison]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Intelligence · what-if lab"
-        title="Simulation centre"
-        description="Four operational shock scenarios run against an in-memory snapshot. The live database is untouched until you explicitly apply a result — every card says so."
+        eyebrow="Intelligence · What-If Scenario Lab"
+        title="Simulation Centre"
+        description="Run isolated operational shock scenarios against an in-memory terminal snapshot. Real operational state remains strictly untouched until you explicitly review and apply outcomes."
         meta={
           <>
-            <Badge className="border-amber-500/30 bg-amber-500/10 text-amber-300">Snapshot only</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">Deterministic · sourced from synthetic dataset</span>
+            <Badge className="border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold">In-Memory Snapshot</Badge>
+            <span className="font-sans text-xs text-slate-400">Deterministic modeling · Zero impact on production</span>
           </>
         }
         actions={
           <Button variant="secondary" size="sm" loading={reset.isPending} onClick={() => reset.mutate()}>
-            <RotateCcw size={13} /> Reset scenarios
+            <RotateCcw size={14} /> Reset scenarios
           </Button>
         }
       />
 
-      <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-4">
         {SCENARIOS.map((scenario) => {
           const Icon = scenario.icon;
           const selected = type === scenario.key;
@@ -146,18 +146,20 @@ export function SimulationsPage() {
               type="button"
               onClick={() => { setType(scenario.key); setParams({}); }}
               className={cn(
-                "rounded-panel border bg-ink-750/70 p-3.5 text-left transition-colors",
-                selected ? "border-cyan-400/50 bg-ink-700/80 shadow-[0_0_0_1px_rgba(34,211,238,0.12)]" : cn(scenario.tone, "hover:border-line-strong"),
+                "rounded-panel border bg-ink-850 p-4 text-left transition-all shadow-panel hover:border-line-strong hover:shadow-card",
+                selected
+                  ? "border-marine-500 bg-marine-500/[0.04] ring-1 ring-marine-500/20"
+                  : "border-line",
               )}
             >
               <div className="flex items-center justify-between">
-                <span className={cn("flex h-8 w-8 items-center justify-center rounded border", selected ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-300" : "border-line bg-ink-900/60 text-slate-400")}>
-                  <Icon size={15} />
+                <span className={cn("flex h-9 w-9 items-center justify-center rounded-lg border", selected ? "border-marine-500/30 bg-marine-500/10 text-marine-600 dark:text-marine-400" : "border-line bg-ink-800 text-slate-400")}>
+                  <Icon size={16} />
                 </span>
-                {selected ? <Badge className="border-cyan-400/30 bg-cyan-400/10 text-cyan-300">selected</Badge> : <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-700">what-if</span>}
+                {selected ? <Badge className="border-marine-500/30 bg-marine-500/10 text-marine-600 dark:text-marine-400 font-semibold">Active</Badge> : <span className="font-sans text-[11px] font-medium text-slate-400">Shock test</span>}
               </div>
-              <div className="mt-2 font-display text-[13px] font-medium text-slate-100">{scenario.title}</div>
-              <p className="mt-1 text-[10.5px] leading-relaxed text-slate-500">{scenario.description}</p>
+              <div className="mt-3 font-display text-[14px] font-semibold text-slate-100">{scenario.title}</div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-400">{scenario.description}</p>
             </button>
           );
         })}

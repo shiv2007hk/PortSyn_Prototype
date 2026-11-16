@@ -510,64 +510,64 @@ export function ShipsDocksPage() {
   }, [ships.data]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Operations · vessel planning"
-        title="Ships & berths"
-        description="Register arrivals, run the explainable berth + resource package, then move the vessel through discharge and departure with a full audit trail."
+        eyebrow="Operations · Vessel & Berth Planning"
+        title="Ships & Berths"
+        description="Register incoming vessels, review algorithmic berth and resource allocations, and manage discharging operations with full historical auditing."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">{summary.total} vessels</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">{summary.approaching} approaching · {summary.alongside} alongside</span>
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">{summary.total} vessels</Badge>
+            <span className="font-sans text-xs text-slate-400">{summary.approaching} approaching · {summary.alongside} alongside</span>
           </>
         }
         actions={
           <Button variant="primary" size="sm" onClick={() => setRegisterOpen(true)}>
-            <Plus size={13} /> Register vessel
+            <Plus size={14} /> Register vessel
           </Button>
         }
       />
 
       <WorkspaceSplit
         aside={
-          <DetailAside open={Boolean(detailCode)} onClose={() => setDetailCode(null)} label="Vessel detail">
+          <DetailAside open={Boolean(detailCode)} onClose={() => setDetailCode(null)} label="Vessel details">
             <ShipDetailPanel code={detailCode} onClose={() => setDetailCode(null)} onAllocate={openAllocation} />
           </DetailAside>
         }
       >
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
           {[
-            { label: "Vessels", value: summary.total, hint: "in register", tone: "bg-marine-500" },
-            { label: "Approaching", value: summary.approaching, hint: "awaiting berth", tone: "bg-signal-cyan" },
-            { label: "Alongside", value: summary.alongside, hint: "docked or discharging", tone: "bg-emerald-400" },
-            { label: "Priority", value: summary.priority, hint: "high or critical", tone: "bg-amber-400" },
+            { label: "Vessels in register", value: summary.total, hint: "Total fleet tracked", tone: "bg-marine-500" },
+            { label: "Approaching", value: summary.approaching, hint: "Awaiting berth opening", tone: "bg-signal-cyan" },
+            { label: "Alongside", value: summary.alongside, hint: "Docked or discharging", tone: "bg-emerald-500" },
+            { label: "Priority flag", value: summary.priority, hint: "High or critical cargo", tone: "bg-amber-500" },
           ].map((row) => (
-            <div key={row.label} className="relative overflow-hidden rounded-panel border border-line bg-ink-750/70 px-3 py-2.5">
-              <span className={cn("absolute left-0 top-0 h-px w-full opacity-70", row.tone)} />
-              <div className="micro-label">{row.label}</div>
-              <div className="mt-0.5 data-value text-[19px]">{row.value}</div>
-              <div className="text-[10px] text-slate-600">{row.hint}</div>
+            <div key={row.label} className="relative overflow-hidden rounded-panel border border-line bg-ink-850 p-4 shadow-panel transition-all hover:border-line-strong hover:shadow-card">
+              <span className={cn("absolute left-0 top-0 h-1 w-full opacity-80", row.tone)} />
+              <div className="micro-label text-slate-400">{row.label}</div>
+              <div className="mt-2 data-value text-[24px] font-bold text-slate-100">{row.value}</div>
+              <div className="mt-1 text-xs text-slate-400">{row.hint}</div>
             </div>
           ))}
         </div>
 
         <Tabs defaultValue="vessels">
           <TabsList>
-          <TabsTrigger value="vessels" count={ships.data?.total}>Vessels</TabsTrigger>
-          <TabsTrigger value="berths" count={docks.data?.items.length}>Berths</TabsTrigger>
-          <TabsTrigger value="history">Allocation history</TabsTrigger>
-        </TabsList>
+            <TabsTrigger value="vessels" count={ships.data?.total}>Vessels</TabsTrigger>
+            <TabsTrigger value="berths" count={docks.data?.items.length}>Berths</TabsTrigger>
+            <TabsTrigger value="history">Allocation history</TabsTrigger>
+          </TabsList>
 
         <TabsContent value="vessels">
           <Panel>
             <PanelHeader
-              title="Vessel register"
-              description="Status, priority and berth occupancy. Departed vessels remain visible for the audit trail."
-              icon={<ShipIcon size={15} />}
+              title="Vessel Register"
+              description="Status, priority, handling progress and berth occupancy."
+              icon={<ShipIcon size={16} />}
               action={
-                <div className="flex flex-wrap items-center gap-2">
-                  <Input placeholder="Search code or name" value={search} onChange={(event) => setSearch(event.target.value)} className="h-8 w-44" />
-                  <Select value={status} onChange={(event) => setStatus(event.target.value)} className="h-8 w-36">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Input placeholder="Search code or name..." value={search} onChange={(event) => setSearch(event.target.value)} className="h-8.5 w-48" />
+                  <Select value={status} onChange={(event) => setStatus(event.target.value)} className="h-8.5 w-36">
                     {STATUS_FILTERS.map((value) => (
                       <option key={value} value={value}>{value === "all" ? "All statuses" : titleCase(value)}</option>
                     ))}

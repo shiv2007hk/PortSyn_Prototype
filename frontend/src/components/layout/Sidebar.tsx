@@ -63,9 +63,9 @@ const GROUPS = [
 function ConnectionChip({ collapsed }: { collapsed: boolean }) {
   const { status } = useRealtime();
   const config = {
-    live: { label: "Live operations", dot: "bg-emerald-400", text: "text-emerald-500", Icon: Wifi },
-    connecting: { label: "Connecting", dot: "bg-amber-400", text: "text-amber-500", Icon: Radio },
-    offline: { label: "Polling fallback", dot: "bg-red-400", text: "text-red-500", Icon: WifiOff },
+    live: { label: "Live operations", dot: "bg-emerald-500", text: "text-emerald-600 dark:text-emerald-400", Icon: Wifi },
+    connecting: { label: "Connecting", dot: "bg-amber-500", text: "text-amber-600 dark:text-amber-400", Icon: Radio },
+    offline: { label: "Polling fallback", dot: "bg-red-500", text: "text-red-600 dark:text-red-400", Icon: WifiOff },
   }[status];
 
   if (collapsed) {
@@ -77,12 +77,12 @@ function ConnectionChip({ collapsed }: { collapsed: boolean }) {
   }
 
   return (
-    <div className="flex items-center justify-between rounded-lg border border-line bg-ink-800/70 px-2.5 py-2">
+    <div className="flex items-center justify-between rounded-xl border border-line bg-ink-800/80 px-3 py-2">
       <div className="flex items-center gap-2">
         <span className={cn("status-dot", config.dot, status === "live" && "animate-pulse-dot")} />
-        <span className={cn("font-mono text-3xs uppercase tracking-[0.1em]", config.text)}>{config.label}</span>
+        <span className={cn("font-sans text-[11px] font-semibold tracking-wide", config.text)}>{config.label}</span>
       </div>
-      <config.Icon size={12} className="text-slate-600" />
+      <config.Icon size={13} className="text-slate-400" />
     </div>
   );
 }
@@ -117,42 +117,47 @@ export function Sidebar({
       ) : null}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-line bg-ink-850/95 transition-all duration-200",
-          collapsed ? "w-[76px]" : "w-[256px]",
+          "fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col border-r border-line bg-ink-850 transition-all duration-200 shadow-sm",
+          collapsed ? "w-[76px]" : "w-[260px]",
           open ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
         )}
       >
-        <div className={cn("flex h-[60px] items-center border-b border-line", collapsed ? "justify-center px-2" : "justify-between px-4")}>
-          <NavLink to="/app" className="flex items-center gap-2.5" onClick={onClose}>
+        <div className={cn("flex h-[64px] items-center border-b border-line", collapsed ? "justify-center px-2" : "justify-between px-5")}>
+          <NavLink to="/app" className="flex items-center gap-3" onClick={onClose}>
             <LogoMark size={collapsed ? 28 : 32} />
-            {!collapsed ? <span className="font-display text-[14px] font-bold tracking-[0.16em] text-slate-50">PORTSYNC</span> : null}
+            {!collapsed ? (
+              <div className="flex flex-col">
+                <span className="font-display text-[15px] font-bold tracking-[0.12em] text-slate-100">PORTSYNC</span>
+                <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400">Terminal OS</span>
+              </div>
+            ) : null}
           </NavLink>
           {!collapsed ? (
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden rounded-md p-1.5 text-slate-500 transition-colors hover:bg-ink-800 hover:text-slate-200 lg:inline-flex"
+              className="hidden rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-ink-700 hover:text-slate-100 lg:inline-flex"
               aria-label="Collapse sidebar"
             >
-              <ChevronsLeft size={15} />
+              <ChevronsLeft size={16} />
             </button>
           ) : null}
         </div>
 
         {!collapsed ? (
-          <div className="border-b border-line px-4 py-3">
+          <div className="border-b border-line px-5 py-3.5 bg-ink-900/40">
             <div className="flex items-center justify-between">
-              <span className="micro-label text-slate-500">Current port</span>
-              <span className="rounded border border-cyan-400/25 bg-cyan-400/[0.07] px-1.5 py-0.5 font-mono text-3xs uppercase tracking-[0.08em] text-cyan-500">
+              <span className="micro-label text-slate-400">Current terminal</span>
+              <span className="rounded-md border border-cyan-500/25 bg-cyan-500/10 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-cyan-600 dark:text-cyan-400">
                 Simulated
               </span>
             </div>
-            <div className="mt-1.5 font-display text-[13px] font-semibold text-slate-200">Mumbai Port · Terminal 2</div>
-            <div className="mt-0.5 flex items-center gap-2 font-mono text-3xs uppercase tracking-[0.1em] text-slate-600">
+            <div className="mt-1 font-display text-[13.5px] font-semibold text-slate-100">Mumbai Port · Terminal 2</div>
+            <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
               <span>INBOM-T2</span>
-              <span className="text-slate-700">/</span>
+              <span className="text-slate-300 dark:text-slate-600">/</span>
               <span>UTC</span>
-              <span className="text-slate-700">/</span>
+              <span className="text-slate-300 dark:text-slate-600">/</span>
               <span>Seed {info?.simulation.seed ?? "20261"}</span>
             </div>
           </div>
@@ -160,15 +165,15 @@ export function Sidebar({
           <div className="border-b border-line py-2" aria-hidden="true" />
         )}
 
-        <nav className={cn("flex-1 overflow-y-auto scroll-thin py-4", collapsed ? "px-2" : "px-3")}>
+        <nav className={cn("flex-1 overflow-y-auto scroll-thin py-4", collapsed ? "px-2" : "px-3.5")}>
           {permittedGroups.map((group) => (
             <div key={group.label} className={collapsed ? "mb-3" : "mb-5"}>
               {!collapsed ? (
-                <div className="mb-1.5 px-3 font-mono text-3xs uppercase tracking-[0.16em] text-slate-600">{group.label}</div>
+                <div className="mb-2 px-3 font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">{group.label}</div>
               ) : (
-                <div className="mx-auto mb-1.5 h-px w-6 bg-line" />
+                <div className="mx-auto mb-2 h-px w-6 bg-line" />
               )}
-              <div className="space-y-0.5">
+              <div className="space-y-1">
                 {group.items.map((item) => (
                   <NavLink
                     key={item.to}
@@ -180,20 +185,21 @@ export function Sidebar({
                       cn(
                         "sidebar-link",
                         collapsed && "justify-center px-0 py-2.5",
-                        isActive &&
-                          "bg-marine-600/[0.12] before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[2px] before:-translate-y-1/2 before:rounded-full before:bg-signal-cyan",
+                        isActive
+                          ? "bg-marine-500/10 font-semibold text-marine-600 dark:text-marine-300 shadow-sm before:absolute before:left-0 before:top-1/2 before:h-5 before:w-[3px] before:-translate-y-1/2 before:rounded-r-full before:bg-marine-500"
+                          : "text-slate-400 hover:text-slate-100",
                       )
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <item.icon size={15} className={cn("shrink-0", isActive ? "text-cyan-400" : "text-slate-500")} />
-                        {!collapsed ? <span className={cn("flex-1 truncate", isActive && "text-slate-50")}>{item.label}</span> : null}
+                        <item.icon size={16} className={cn("shrink-0 transition-colors", isActive ? "text-marine-500" : "text-slate-400")} />
+                        {!collapsed ? <span className="flex-1 truncate">{item.label}</span> : null}
                         {!collapsed && item.to === "/app/alerts" && activeAlerts > 0 ? (
-                          <span className="rounded bg-red-500/15 px-1.5 py-0.5 font-mono text-3xs tabular-nums text-red-500">{activeAlerts}</span>
+                          <span className="rounded-md bg-red-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums text-red-500">{activeAlerts}</span>
                         ) : null}
                         {collapsed && item.to === "/app/alerts" && activeAlerts > 0 ? (
-                          <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-red-500" />
+                          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500" />
                         ) : null}
                       </>
                     )}

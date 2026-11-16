@@ -7,7 +7,7 @@ export const Tabs = TabsPrimitive.Root;
 export function TabsList({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <TabsPrimitive.List
-      className={cn("inline-flex items-center gap-1 border-b border-line", className)}
+      className={cn("inline-flex items-center gap-1 rounded-xl bg-ink-800/80 p-1 border border-line shadow-sm", className)}
     >
       {children}
     </TabsPrimitive.List>
@@ -18,11 +18,11 @@ export function TabsTrigger({ value, children, count }: { value: string; childre
   return (
     <TabsPrimitive.Trigger
       value={value}
-      className="relative -mb-px flex items-center gap-1.5 border-b-2 border-transparent px-3 py-2 font-mono text-2xs uppercase tracking-[0.08em] text-slate-500 transition-colors hover:text-slate-300 data-[state=active]:border-signal-cyan data-[state=active]:text-slate-100"
+      className="flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-sans text-xs font-semibold tracking-normal text-slate-400 transition-all hover:text-slate-100 data-[state=active]:bg-ink-850 data-[state=active]:text-marine-600 dark:data-[state=active]:text-marine-400 data-[state=active]:shadow-sm"
     >
       {children}
       {count !== undefined ? (
-        <span className="rounded bg-ink-700 px-1 py-px text-3xs tabular-nums text-slate-400">{count}</span>
+        <span className="rounded-md bg-ink-700/60 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-slate-400">{count}</span>
       ) : null}
     </TabsPrimitive.Trigger>
   );

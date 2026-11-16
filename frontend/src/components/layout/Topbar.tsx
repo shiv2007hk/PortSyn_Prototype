@@ -58,7 +58,7 @@ function GlobalSearch() {
   return (
     <div ref={boxRef} className="relative hidden md:block">
       <div className="relative">
-        <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
         <input
           value={term}
           onChange={(event) => {
@@ -71,9 +71,9 @@ function GlobalSearch() {
             if (event.key === "Enter" && trimmed) go(`/app/ships?q=${encodeURIComponent(trimmed)}`);
             if (event.key === "Escape") setOpen(false);
           }}
-          placeholder="Search vessels or containers"
+          placeholder="Search vessels or containers..."
           aria-label="Global search"
-          className="h-8 w-52 rounded-lg border border-line bg-ink-800/70 pl-8 pr-2 text-[11.5px] text-slate-200 placeholder:text-slate-600 transition-all focus:w-64 focus:border-marine-500 focus:outline-none focus:ring-2 focus:ring-marine-500/15"
+          className="h-9 w-56 rounded-xl border border-line bg-ink-800/80 pl-9 pr-3 text-xs text-slate-100 placeholder:text-slate-400 transition-all focus:w-72 focus:border-marine-500 focus:bg-ink-850 focus:outline-none focus:ring-2 focus:ring-marine-500/15 shadow-sm"
         />
       </div>
       {open && trimmed.length >= 2 ? (
@@ -171,62 +171,62 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
   const roleTitle = ROLE_LABELS[user?.role ?? ""] ?? user?.role ?? "Supervisor";
 
   return (
-    <header className="sticky top-0 z-20 flex h-[60px] items-center justify-between gap-3 border-b border-line bg-ink-900/85 px-4 backdrop-blur-md lg:px-6">
+    <header className="sticky top-0 z-20 flex h-[64px] items-center justify-between gap-4 border-b border-line bg-ink-850/90 px-5 backdrop-blur-md lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onMenu}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-ink-800 hover:text-slate-100 lg:hidden"
+          className="rounded-lg p-2 text-slate-400 hover:bg-ink-700 hover:text-slate-100 lg:hidden"
           aria-label="Open navigation"
         >
           <Menu size={18} />
         </button>
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 font-mono text-3xs uppercase tracking-[0.14em] text-slate-600">
+          <div className="flex items-center gap-1.5 font-sans text-[11px] font-medium tracking-wide text-slate-400">
             <span>{page.section}</span>
-            <span className="text-slate-700">/</span>
+            <span className="text-slate-300 dark:text-slate-600">/</span>
             <span className="text-slate-500">Terminal 2</span>
           </div>
-          <h1 className="truncate font-display text-[15px] font-semibold tracking-tight text-slate-100">{page.title}</h1>
+          <h1 className="truncate font-display text-[16px] font-bold tracking-tight text-slate-100">{page.title}</h1>
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 sm:gap-2.5">
+      <div className="flex items-center gap-2 sm:gap-3">
         <GlobalSearch />
 
-        <div className="hidden items-center gap-2 rounded-lg border border-line bg-ink-900/60 px-2.5 py-1.5 lg:flex">
-          <span className={cn("status-dot", status === "live" ? "bg-emerald-400 animate-pulse-dot" : status === "offline" ? "bg-red-400" : "bg-amber-400")} />
-          <span className="font-mono text-3xs uppercase tracking-[0.1em] text-slate-400">
+        <div className="hidden items-center gap-2 rounded-xl border border-line bg-ink-800/80 px-3 py-1.5 lg:flex shadow-sm">
+          <span className={cn("status-dot", status === "live" ? "bg-emerald-500 animate-pulse-dot" : status === "offline" ? "bg-red-500" : "bg-amber-500")} />
+          <span className="font-sans text-[11px] font-semibold text-slate-400">
             {status === "live" ? "Live" : status === "offline" ? "Polling" : "Linking"}
           </span>
-          <span className="h-3 w-px bg-line-strong" />
-          <span className="font-mono text-2xs tabular-nums text-slate-300">{clock.time}</span>
-          <span className="font-mono text-3xs uppercase text-slate-600">UTC</span>
+          <span className="h-3 w-px bg-line" />
+          <span className="font-mono text-xs font-medium tabular-nums text-slate-200">{clock.time}</span>
+          <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400">UTC</span>
         </div>
 
         <DropdownMenu>
           <DropdownTrigger asChild>
             <button
               type="button"
-              className="relative rounded-lg border border-line bg-ink-900/60 p-2 text-slate-400 transition-colors hover:text-slate-100"
+              className="relative rounded-xl border border-line bg-ink-800/80 p-2.5 text-slate-400 transition-colors hover:text-slate-100 hover:border-line-strong shadow-sm"
               aria-label="Notifications"
             >
-              <Bell size={15} />
+              <Bell size={16} />
               {activeAlerts > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 font-mono text-[9px] font-semibold text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 font-mono text-[9px] font-bold text-white shadow-sm">
                   {activeAlerts > 99 ? "99" : activeAlerts}
                 </span>
               ) : null}
             </button>
           </DropdownTrigger>
           <DropdownContent className="w-[340px] p-0">
-            <div className="flex items-center justify-between border-b border-line px-3 py-2.5">
-              <span className="micro-label text-slate-400">Active alerts</span>
-              <Badge className="border-red-500/25 bg-red-500/10 text-red-300">{activeAlerts} open</Badge>
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <span className="font-sans text-xs font-semibold uppercase tracking-wider text-slate-400">Active alerts</span>
+              <Badge className="border-red-500/25 bg-red-500/10 text-red-500 font-semibold">{activeAlerts} open</Badge>
             </div>
             <div className="max-h-[320px] overflow-y-auto scroll-thin">
               {(alerts?.items ?? []).length === 0 ? (
-                <div className="px-3 py-6 text-center text-xs text-slate-500">No active alerts</div>
+                <div className="px-4 py-6 text-center text-xs text-slate-400">No active alerts</div>
               ) : (
                 (alerts?.items ?? []).map((alert) => {
                   const tone = SEVERITY_STYLE[alert.severity] ?? SEVERITY_STYLE.info;
@@ -235,20 +235,20 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
                       key={alert.id}
                       type="button"
                       onClick={() => navigate("/app/alerts")}
-                      className="flex w-full items-start gap-2.5 border-b border-line/60 px-3 py-2.5 text-left transition-colors last:border-0 hover:bg-ink-800"
+                      className="flex w-full items-start gap-2.5 border-b border-line px-4 py-3 text-left transition-colors last:border-0 hover:bg-ink-700/60"
                     >
                       <span className={cn("mt-1.5 status-dot", tone.dot)} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-medium text-slate-200">{alert.title}</span>
-                        <span className="mt-0.5 block truncate text-[11px] text-slate-500">{alert.entity_code ?? alert.category}</span>
+                        <span className="block truncate text-xs font-medium text-slate-100">{alert.title}</span>
+                        <span className="mt-0.5 block truncate text-[11px] text-slate-400">{alert.entity_code ?? alert.category}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-3xs text-slate-600">{fmtAgo(alert.created_at)}</span>
+                      <span className="shrink-0 font-mono text-[10px] text-slate-400">{fmtAgo(alert.created_at)}</span>
                     </button>
                   );
                 })
               )}
             </div>
-            <div className="border-t border-line p-1">
+            <div className="border-t border-line p-1.5">
               <DropdownItem onSelect={() => navigate("/app/alerts")}>Open alert centre</DropdownItem>
             </div>
           </DropdownContent>
@@ -259,24 +259,24 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
           onClick={toggleTheme}
           aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-          className="rounded-lg border border-line bg-ink-900/60 p-2 text-slate-400 transition-colors hover:border-line-strong hover:text-slate-100"
+          className="rounded-xl border border-line bg-ink-800/80 p-2.5 text-slate-400 transition-colors hover:border-line-strong hover:text-slate-100 shadow-sm"
         >
-          {theme === "dark" ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} className="text-slate-600" />}
+          {theme === "dark" ? <Sun size={16} className="text-amber-400" /> : <Moon size={16} className="text-slate-600" />}
         </button>
 
         <DropdownMenu>
           <DropdownTrigger asChild>
-            <button type="button" className="flex items-center gap-2 rounded-lg border border-line bg-ink-900/60 py-1 pl-1 pr-2 text-left transition-colors hover:border-line-strong">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-marine-600/15 font-mono text-[10px] font-semibold text-marine-400">
+            <button type="button" className="flex items-center gap-2.5 rounded-xl border border-line bg-ink-800/80 py-1.5 pl-1.5 pr-2.5 text-left transition-colors hover:border-line-strong shadow-sm">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-marine-500/10 font-sans text-xs font-bold text-marine-600 dark:text-marine-400">
                 {initials}
               </span>
               <span className="hidden leading-tight sm:block">
-                <span className="block text-[11.5px] font-medium text-slate-200">{user?.name ?? info?.current_user?.name ?? "Operator"}</span>
-                <span className="block font-mono text-3xs uppercase tracking-[0.08em] text-slate-500">
+                <span className="block text-[12.5px] font-semibold text-slate-100">{user?.name ?? info?.current_user?.name ?? "Operator"}</span>
+                <span className="block font-sans text-[10.5px] text-slate-400">
                   {readOnly ? "Read-only viewer" : roleTitle}
                 </span>
               </span>
-              <ChevronDown size={12} className="text-slate-500" />
+              <ChevronDown size={13} className="text-slate-400" />
             </button>
           </DropdownTrigger>
           <DropdownContent>

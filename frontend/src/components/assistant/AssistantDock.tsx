@@ -75,60 +75,60 @@ export function AssistantDock() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "fixed bottom-5 right-5 z-40 flex h-11 items-center gap-2 rounded-full border border-cyan-400/30 bg-ink-800 pl-2 pr-4 text-slate-200 shadow-float transition-transform hover:-translate-y-0.5",
+          "fixed bottom-6 right-6 z-40 flex h-11 items-center gap-2.5 rounded-full border border-line bg-ink-850 pl-2.5 pr-4 text-slate-100 shadow-float transition-all hover:scale-105 active:scale-95",
           open && "hidden",
         )}
         aria-label="Open operations assistant"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-400/15">
-          <Sparkles size={14} className="text-signal-cyan" />
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-marine-500/10 text-marine-600 dark:text-marine-400">
+          <Sparkles size={14} />
         </span>
-        <span className="text-[12.5px] font-medium">Ops assistant</span>
-        <span className={cn("status-dot", status?.llm_configured ? "bg-emerald-400" : "bg-amber-400")} />
+        <span className="font-sans text-xs font-semibold">Ops assistant</span>
+        <span className={cn("status-dot", status?.llm_configured ? "bg-emerald-500" : "bg-amber-500")} />
       </button>
 
       {open ? (
-        <div className="fixed inset-x-3 bottom-3 z-40 flex h-[min(620px,calc(100vh-96px))] flex-col overflow-hidden rounded-panel border border-line-strong bg-ink-850/98 shadow-float backdrop-blur-md sm:left-auto sm:right-5 sm:bottom-5 sm:w-[400px]">
-          <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <div className="flex items-center gap-2.5">
-              <LogoMark size={26} />
+        <div className="fixed inset-x-3 bottom-3 z-40 flex h-[min(620px,calc(100vh-96px))] flex-col overflow-hidden rounded-panel border border-line bg-ink-850 shadow-float backdrop-blur-md sm:left-auto sm:right-6 sm:bottom-6 sm:w-[400px]">
+          <div className="flex items-center justify-between border-b border-line px-5 py-3.5 bg-ink-900/40">
+            <div className="flex items-center gap-3">
+              <LogoMark size={28} />
               <div>
-                <div className="flex items-center gap-2 font-display text-[13px] font-semibold text-slate-100">
-                  Operations assistant
-                  <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">
+                <div className="flex items-center gap-2 font-display text-[14px] font-bold text-slate-100">
+                  Operations Assistant
+                  <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">
                     {status?.llm_configured ? "LLM" : "Rules"}
                   </Badge>
                 </div>
-                <div className="mt-0.5 flex items-center gap-1 font-mono text-3xs uppercase tracking-[0.08em] text-slate-500">
-                  <ShieldCheck size={10} />
-                  Read-only · grounded in live data
+                <div className="mt-0.5 flex items-center gap-1.5 font-sans text-[11px] text-slate-400">
+                  <ShieldCheck size={12} className="text-emerald-500" />
+                  Read-only · Grounded in live DB
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded p-1 text-slate-500 hover:bg-ink-700 hover:text-slate-200"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-ink-700 hover:text-slate-100 transition-colors"
               aria-label="Close assistant"
             >
               <X size={16} />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto scroll-thin px-4 py-4">
+          <div className="flex-1 space-y-3.5 overflow-y-auto scroll-thin p-4">
             {turns.map((turn) => (
               <div key={turn.id} className={cn("flex gap-2.5", turn.role === "user" ? "justify-end" : "justify-start")}>
                 {turn.role === "assistant" ? (
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded border border-cyan-400/25 bg-cyan-400/[0.08]">
-                    <Bot size={13} className="text-cyan-300" />
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-ink-800">
+                    <Bot size={14} className="text-marine-500" />
                   </span>
                 ) : null}
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-md px-3 py-2 text-[12.5px] leading-relaxed whitespace-pre-wrap",
+                    "max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap shadow-sm",
                     turn.role === "user"
-                      ? "bg-marine-600 text-white"
-                      : "border border-line bg-ink-800 text-slate-300",
+                      ? "bg-marine-500 text-white font-medium"
+                      : "border border-line bg-ink-800 text-slate-200",
                   )}
                 >
                   {turn.content}

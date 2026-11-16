@@ -374,30 +374,30 @@ export function FleetPage() {
   const matches = (status: string) => filter === "all" || status === filter;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Operations · fleet register"
-        title="Fleet & equipment"
-        description="Cranes, terminal trucks and drivers are first-class resources. Register, edit status, inspect history and withdraw equipment — every change flows into the twin and optimizer."
+        eyebrow="Operations · Fleet & Equipment Management"
+        title="Fleet & Equipment"
+        description="First-class equipment telematics for quayside cranes, terminal trucks, and equipment operators, tied directly to the digital twin and optimizer engine."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">{fmtNumber(cranes.length)} cranes · {fmtNumber(vehicles.length)} trucks · {fmtNumber(drivers.length)} drivers</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">Operator writes are audited</span>
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">{fmtNumber(cranes.length)} cranes · {fmtNumber(vehicles.length)} trucks · {fmtNumber(drivers.length)} drivers</Badge>
+            <span className="font-sans text-xs text-slate-400">All equipment updates audited</span>
           </>
         }
         actions={
-          <Select value={filter} onChange={(event) => setFilter(event.target.value)} className="h-8 w-40">
+          <Select value={filter} onChange={(event) => setFilter(event.target.value)} className="h-9 w-44 text-xs">
             {filters.map((value) => <option key={value} value={value}>{value === "all" ? "All statuses" : titleCase(value)}</option>)}
           </Select>
         }
       />
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
         <KpiTile label="Cranes idle" value={fmtNumber(summary.cranes_available)} hint={`${summary.cranes_active ?? 0} active`} icon={<Wrench size={14} />} tone="green" />
-        <KpiTile label="Cranes down" value={fmtNumber(summary.cranes_down)} hint="maintenance / fault" icon={<Wrench size={14} />} tone="amber" />
-        <KpiTile label="Avg crane health" value={fmtNumber(summary.avg_crane_health, 1)} unit="%" hint="fleet condition" icon={<Gauge size={14} />} tone="cyan" />
+        <KpiTile label="Cranes down" value={fmtNumber(summary.cranes_down)} hint="Maintenance / fault" icon={<Wrench size={14} />} tone="amber" />
+        <KpiTile label="Avg crane health" value={fmtNumber(summary.avg_crane_health, 1)} unit="%" hint="Fleet condition" icon={<Gauge size={14} />} tone="cyan" />
         <KpiTile label="Trucks available" value={fmtNumber(summary.vehicles_available)} hint={`${summary.vehicles_engaged ?? 0} engaged`} icon={<Truck size={14} />} tone="green" />
-        <KpiTile label="Avg fuel" value={fmtNumber(summary.avg_fuel, 1)} unit="%" hint="transit floor 15%" icon={<Fuel size={14} />} tone="amber" />
+        <KpiTile label="Avg truck fuel" value={fmtNumber(summary.avg_fuel, 1)} unit="%" hint="Transit floor 15%" icon={<Fuel size={14} />} tone="amber" />
         <KpiTile label="Drivers on duty" value={fmtNumber(summary.drivers_on_duty)} hint={`${drivers.length} rostered`} icon={<UserRound size={14} />} tone="cyan" />
       </div>
 

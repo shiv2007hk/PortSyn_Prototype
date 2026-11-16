@@ -357,15 +357,15 @@ export function DigitalTwinPage() {
   const clock = twin.sim_clock;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Command · digital twin"
-        title="Berth-to-gate, rendered from live state"
-        description="Every marker is positioned by the backend from current vessel, crane, truck and storage records. Pan, zoom and inspect — the overlay refreshes over the WebSocket stream."
+        eyebrow="Command · Real-Time Simulation Twin"
+        title="Interactive Digital Twin"
+        description="Top-down visual schematic of Terminal 2. Markers are positioned by the simulation loop from current vessel, crane, truck and storage records with pan and zoom navigation."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">Synthetic positions</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">Synthetic telemetry</Badge>
+            <span className="font-sans text-xs text-slate-400">
               {lastMessageAt ? `Last stream frame ${fmtTime(new Date(lastMessageAt).toISOString(), true)}` : "Awaiting first stream frame"}
             </span>
           </>
@@ -387,20 +387,20 @@ export function DigitalTwinPage() {
               loading={clockMutation.isPending}
               onClick={() => clockMutation.mutate({ running: !clock.running })}
             >
-              {clock.running ? <Pause size={13} /> : <Play size={13} />}
+              {clock.running ? <Pause size={14} /> : <Play size={14} />}
               {clock.running ? "Pause clock" : "Resume clock"}
             </Button>
           </>
         }
       />
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-6">
-        <TwinKpi label="Queue" value={fmtNumber(twin.kpis.queue)} hint="waiting · allocated · loading" icon={<Boxes size={13} />} />
-        <TwinKpi label="Dock occupancy" value={`${twin.kpis.dock_occupancy}%`} hint="occupied / usable berths" icon={<Anchor size={13} />} />
-        <TwinKpi label="Storage fill" value={`${twin.kpis.warehouse_occupancy}%`} hint="weighted TEU" icon={<WarehouseIcon size={13} />} />
-        <TwinKpi label="Active cranes" value={fmtNumber(twin.kpis.active_cranes)} hint="engaged on vessels" icon={<Gauge size={13} />} />
-        <TwinKpi label="Trucks moving" value={fmtNumber(twin.kpis.active_trucks)} hint="assigned or in transit" icon={<Truck size={13} />} />
-        <TwinKpi label="Yard boxes" value={fmtNumber(twin.yard.containers)} hint={`${twin.yard.fill}% of ${twin.yard.capacity}`} icon={<Boxes size={13} />} />
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6">
+        <TwinKpi label="Queue" value={fmtNumber(twin.kpis.queue)} hint="Waiting · allocated · loading" icon={<Boxes size={14} />} />
+        <TwinKpi label="Dock occupancy" value={`${twin.kpis.dock_occupancy}%`} hint="Occupied / usable berths" icon={<Anchor size={14} />} />
+        <TwinKpi label="Storage fill" value={`${twin.kpis.warehouse_occupancy}%`} hint="Weighted TEU" icon={<WarehouseIcon size={14} />} />
+        <TwinKpi label="Active cranes" value={fmtNumber(twin.kpis.active_cranes)} hint="Engaged on vessels" icon={<Gauge size={14} />} />
+        <TwinKpi label="Trucks moving" value={fmtNumber(twin.kpis.active_trucks)} hint="Assigned or in transit" icon={<Truck size={14} />} />
+        <TwinKpi label="Yard boxes" value={fmtNumber(twin.yard.containers)} hint={`${twin.yard.fill}% of ${twin.yard.capacity}`} icon={<Boxes size={14} />} />
       </div>
 
       <div className="grid gap-3 xl:grid-cols-[minmax(0,1fr)_300px]">

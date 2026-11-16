@@ -45,16 +45,16 @@ export function AnalyticsPage() {
   const maxUtil = Math.max(1, ...data.utilization.map((row) => row.value));
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Intelligence · reporting"
-        title="Operational analytics"
-        description="Period-filtered throughput, turnaround, resource utilisation and bottlenecks — exportable as CSV and printable as an operations report."
+        eyebrow="Intelligence · Operational Analytics & BI"
+        title="Operational Analytics"
+        description="Comprehensive terminal telemetry covering historical throughput, berth dwell times, resource utilization efficiency, and bottleneck distributions — exportable to CSV."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">{days}-day window</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">
-              {data.period.from ? `${fmtDateTime(data.period.from)} → ${fmtDateTime(data.period.to)}` : "all available history"}
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">{days}-day window</Badge>
+            <span className="font-sans text-xs text-slate-400">
+              {data.period.from ? `${fmtDateTime(data.period.from)} → ${fmtDateTime(data.period.to)}` : "All available history"}
             </span>
           </>
         }
@@ -62,9 +62,9 @@ export function AnalyticsPage() {
           <>
             <Segmented
               options={[
-                { value: "7", label: "7d" },
-                { value: "30", label: "30d" },
-                { value: "90", label: "90d" },
+                { value: "7", label: "7 days" },
+                { value: "30", label: "30 days" },
+                { value: "90", label: "90 days" },
               ]}
               value={String(days)}
               onChange={(value) => setDays(Number(value))}
@@ -101,7 +101,7 @@ export function AnalyticsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
         {data.kpis.map((kpi) => (
           <KpiTile key={kpi.key} label={kpi.label} value={fmtNumber(kpi.value, kpi.unit === "%" || kpi.unit === "h" ? 1 : 0)} unit={kpi.unit} hint={kpi.hint} tone={kpi.key === "port_health" ? "cyan" : undefined} />
         ))}

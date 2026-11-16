@@ -4,23 +4,23 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/format";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-[13px] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-45",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-[13px] font-medium transition-all duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45",
   {
     variants: {
       variant: {
-        primary: "bg-marine-600 text-white hover:bg-marine-500 shadow-[0_1px_0_rgba(255,255,255,0.08)_inset]",
-        secondary: "border border-line-strong bg-ink-800 text-slate-200 hover:bg-ink-700 hover:text-slate-50",
-        ghost: "text-slate-400 hover:bg-ink-800 hover:text-slate-50",
-        danger: "border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20",
-        success: "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
-        cyan: "border border-cyan-400/40 bg-cyan-400/10 text-cyan-200 hover:bg-cyan-400/20",
-        outline: "border border-line-strong bg-transparent text-slate-300 hover:border-slate-500 hover:text-slate-50",
+        primary: "bg-marine-500 text-white hover:bg-marine-600 shadow-sm",
+        secondary: "border border-line bg-ink-850 text-slate-200 hover:bg-ink-700 hover:text-slate-50 shadow-sm",
+        ghost: "text-slate-400 hover:bg-ink-700/80 hover:text-slate-100",
+        danger: "border border-red-500/25 bg-red-500/10 text-red-500 hover:bg-red-500/20",
+        success: "border border-emerald-500/25 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20",
+        cyan: "border border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/20",
+        outline: "border border-line bg-transparent text-slate-300 hover:bg-ink-700/60 hover:text-slate-50",
       },
       size: {
-        sm: "h-8 px-2.5 text-xs",
-        md: "h-9 px-3.5",
-        lg: "h-10 px-4",
-        icon: "h-8 w-8",
+        sm: "h-8 px-3 text-xs rounded-md",
+        md: "h-9 px-4 rounded-lg",
+        lg: "h-10 px-5 rounded-lg text-[13.5px]",
+        icon: "h-8 w-8 rounded-lg",
       },
     },
     defaultVariants: { variant: "secondary", size: "md" },
@@ -64,12 +64,12 @@ export function PanelHeader({
   icon?: ReactNode;
 }) {
   return (
-    <div className={cn("flex items-start justify-between gap-3 border-b border-line px-4 py-3", className)}>
-      <div className="flex min-w-0 items-start gap-2.5">
-        {icon ? <span className="mt-0.5 text-slate-500">{icon}</span> : null}
+    <div className={cn("flex items-center justify-between gap-3 border-b border-line px-5 py-3.5", className)}>
+      <div className="flex min-w-0 items-center gap-2.5">
+        {icon ? <span className="text-slate-400">{icon}</span> : null}
         <div className="min-w-0">
-          <h2 className="font-display text-[13.5px] font-semibold tracking-tight text-slate-100">{title}</h2>
-          {description ? <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{description}</p> : null}
+          <h2 className="font-display text-[14px] font-semibold tracking-tight text-slate-100">{title}</h2>
+          {description ? <p className="mt-0.5 text-xs text-slate-400">{description}</p> : null}
         </div>
       </div>
       {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
@@ -89,8 +89,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border px-1.5 py-0.5 font-mono text-3xs font-medium uppercase tracking-[0.08em]",
-        className ?? "border-line-strong bg-ink-800 text-slate-400",
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-sans text-xs font-medium tracking-normal",
+        className ?? "border-line bg-ink-800 text-slate-300",
       )}
     >
       {dot ? <span className={cn("status-dot", dot)} /> : null}

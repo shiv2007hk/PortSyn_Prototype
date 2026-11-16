@@ -168,18 +168,19 @@ export function OverviewPage() {
   const warehouses = data.charts.warehouses;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Command centre · live"
-        title="One port. Every resource. One operational picture."
-        description="Ten live KPIs, a transparent port health score and the event stream that ties vessels, berths, cranes, trucks, containers, storage and dispatch together."
+        eyebrow="Command centre · Live terminal"
+        title="Operational Overview"
+        description="Comprehensive terminal telemetry connecting vessel arrivals, berth assignments, crane allocations, container flows, yard capacity, and active dispatches."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">Synthetic simulator</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">Simulator Active</Badge>
+            <span className="font-sans text-xs text-slate-400">
               Snapshot {fmtTime(data.generated_at, true)} UTC
             </span>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">Health {health.score}/100</span>
+            <span className="font-sans text-xs font-medium text-slate-400">·</span>
+            <span className="font-sans text-xs font-semibold text-slate-100">Terminal Health {health.score}/100</span>
           </>
         }
         actions={
@@ -189,19 +190,19 @@ export function OverviewPage() {
             </Button>
             <Link to="/app/twin">
               <Button variant="secondary" size="sm">
-                <Anchor size={13} /> Open digital twin
+                <Anchor size={14} /> Digital twin
               </Button>
             </Link>
             <Link to="/app/optimizer">
               <Button variant="primary" size="sm">
-                <Gauge size={13} /> Allocate resources
+                <Gauge size={14} /> Allocate resources
               </Button>
             </Link>
           </>
         }
       />
 
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-5">
         {data.kpis.map((kpi) => (
           <KpiTile
             key={kpi.key}
@@ -215,45 +216,45 @@ export function OverviewPage() {
         ))}
       </div>
 
-      <div className="grid gap-3 xl:grid-cols-12">
-        <div className="space-y-3 xl:col-span-8">
-          <div className="grid gap-3 lg:grid-cols-12">
+      <div className="grid gap-5 xl:grid-cols-12">
+        <div className="space-y-5 xl:col-span-8">
+          <div className="grid gap-5 lg:grid-cols-12">
             <Panel className="lg:col-span-5">
               <PanelHeader
-                title="Port health"
-                description="Weighted composite of congestion, availability, equipment, backlog and dispatch."
-                icon={<Gauge size={15} />}
+                title="Port health index"
+                description="Weighted composite of berth turnaround, resource availability, backlog, and dispatch SLA."
+                icon={<Gauge size={16} />}
                 action={
                   <Button variant="ghost" size="icon" onClick={() => setWeightsOpen(true)} aria-label="Configure health weights">
-                    <Settings2 size={14} />
+                    <Settings2 size={15} />
                   </Button>
                 }
               />
-              <div className="flex flex-col items-center gap-4 px-4 py-4 sm:flex-row lg:flex-col">
+              <div className="flex flex-col items-center gap-5 p-5 sm:flex-row lg:flex-col">
                 <ScoreRing score={health.score} grade={health.grade} />
-                <div className="w-full min-w-0 flex-1 space-y-2.5">
+                <div className="w-full min-w-0 flex-1 space-y-3">
                   {health.components.map((component) => (
                     <div key={component.key}>
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
-                        <span className="min-w-0 text-slate-400">{component.label}</span>
-                        <span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-slate-300">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="min-w-0 font-medium text-slate-300">{component.label}</span>
+                        <span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-slate-400">
                           {component.value.toFixed(1)}
-                          <span className="ml-1 text-slate-600">×{(component.weight * 100).toFixed(0)}%</span>
+                          <span className="ml-1 text-slate-400">({(component.weight * 100).toFixed(0)}%)</span>
                         </span>
                       </div>
-                      <div className="mt-1 h-1 overflow-hidden rounded-full bg-ink-600">
+                      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink-800">
                         <div
                           className={cn(
-                            "h-full rounded-full",
-                            component.value >= 80 ? "bg-emerald-400" : component.value >= 60 ? "bg-cyan-400" : component.value >= 45 ? "bg-amber-400" : "bg-red-400",
+                            "h-full rounded-full transition-all duration-300",
+                            component.value >= 80 ? "bg-emerald-500" : component.value >= 60 ? "bg-cyan-500" : component.value >= 45 ? "bg-amber-500" : "bg-red-500",
                           )}
                           style={{ width: `${Math.max(2, Math.min(100, component.value))}%` }}
                         />
                       </div>
                     </div>
                   ))}
-                  <div className="pt-1 font-mono text-3xs uppercase tracking-[0.06em] text-slate-600">
-                    Σ component × weight · configurable
+                  <div className="pt-1 font-sans text-[11px] text-slate-400">
+                    Weighted calculation · Fully configurable
                   </div>
                 </div>
               </div>
@@ -261,31 +262,31 @@ export function OverviewPage() {
 
             <Panel className="lg:col-span-7 flex flex-col">
               <PanelHeader
-                title="Arrival, throughput & dispatch"
-                description="Seven-day operational pulse from the live event ledger."
-                icon={<Activity size={15} />}
+                title="Weekly Throughput & Arrivals"
+                description="Seven-day operational pulse from the terminal event ledger."
+                icon={<Activity size={16} />}
                 action={<ChartLegend items={[{ label: "Arrivals", color: CHART_COLORS.cyan }, { label: "Throughput", color: CHART_COLORS.blue }, { label: "Dispatches", color: CHART_COLORS.violet }]} />}
               />
-              <div className="min-h-[214px] flex-1 px-2 pb-3 pt-4">
+              <div className="min-h-[230px] flex-1 px-3 pb-4 pt-5">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={chartData} margin={{ top: 4, right: 12, left: -14, bottom: 0 }}>
+                  <AreaChart data={chartData} margin={{ top: 6, right: 14, left: -10, bottom: 0 }}>
                     <defs>
                       <linearGradient id="arrivalsFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={CHART_COLORS.cyan} stopOpacity={0.22} />
-                        <stop offset="100%" stopColor={CHART_COLORS.cyan} stopOpacity={0} />
+                        <stop offset="0%" stopColor={CHART_COLORS.cyan} stopOpacity={0.25} />
+                        <stop offset="100%" stopColor={CHART_COLORS.cyan} stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="throughputFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={CHART_COLORS.blue} stopOpacity={0.16} />
-                        <stop offset="100%" stopColor={CHART_COLORS.blue} stopOpacity={0} />
+                        <stop offset="0%" stopColor={CHART_COLORS.blue} stopOpacity={0.2} />
+                        <stop offset="100%" stopColor={CHART_COLORS.blue} stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid stroke={CHART_COLORS.grid} vertical={false} />
-                    <XAxis dataKey="date" tickFormatter={fmtDay} tickLine={false} axisLine={false} dy={6} />
-                    <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={34} />
-                    <Tooltip content={<ChartTooltip />} cursor={{ stroke: "rgba(148,163,184,0.25)" }} />
-                    <Area type="monotone" dataKey="arrivals" name="Arrivals" stroke={CHART_COLORS.cyan} strokeWidth={1.8} fill="url(#arrivalsFill)" />
-                    <Area type="monotone" dataKey="throughput" name="Throughput" stroke={CHART_COLORS.blue} strokeWidth={1.8} fill="url(#throughputFill)" />
-                    <Area type="monotone" dataKey="dispatches" name="Dispatches" stroke={CHART_COLORS.violet} strokeWidth={1.4} fill="transparent" strokeDasharray="4 4" />
+                    <CartesianGrid stroke={CHART_COLORS.grid} strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="date" tickFormatter={fmtDay} tickLine={false} axisLine={false} dy={8} tick={{ fontSize: 11, fill: "currentColor" }} className="text-slate-400" />
+                    <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={34} tick={{ fontSize: 11, fill: "currentColor" }} className="text-slate-400" />
+                    <Tooltip content={<ChartTooltip />} cursor={{ stroke: "rgba(148,163,184,0.3)" }} />
+                    <Area type="monotone" dataKey="arrivals" name="Arrivals" stroke={CHART_COLORS.cyan} strokeWidth={2} fill="url(#arrivalsFill)" />
+                    <Area type="monotone" dataKey="throughput" name="Throughput" stroke={CHART_COLORS.blue} strokeWidth={2} fill="url(#throughputFill)" />
+                    <Area type="monotone" dataKey="dispatches" name="Dispatches" stroke={CHART_COLORS.violet} strokeWidth={1.8} fill="transparent" strokeDasharray="4 4" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -294,36 +295,36 @@ export function OverviewPage() {
 
           <Panel>
             <PanelHeader
-              title="Operational activity"
+              title="Recent Operational Activity"
               description="Live ledger of vessel, resource, container and dispatch events."
-              icon={<Activity size={15} />}
+              icon={<Activity size={16} />}
               action={
-                <Link to="/app/analytics" className="flex items-center gap-1 font-mono text-3xs uppercase tracking-[0.08em] text-slate-500 hover:text-slate-300">
-                  Full history <ChevronRight size={12} />
+                <Link to="/app/analytics" className="flex items-center gap-1 font-sans text-xs font-semibold text-marine-500 hover:text-marine-600 dark:text-marine-400">
+                  Full history <ChevronRight size={13} />
                 </Link>
               }
             />
-            <div className="divide-y divide-line/60">
+            <div className="divide-y divide-line">
               {data.activity.map((event) => {
                 const tone = SEVERITY_STYLE[event.severity] ?? SEVERITY_STYLE.info;
                 return (
-                  <div key={event.id} className="flex items-start gap-3 px-4 py-2.5">
-                    <span className="mt-1.5 flex w-14 shrink-0 items-center gap-1.5">
+                  <div key={event.id} className="flex items-start gap-3.5 px-5 py-3 transition-colors hover:bg-ink-700/40">
+                    <span className="mt-1 flex w-16 shrink-0 items-center gap-2">
                       <span className={cn("status-dot", tone.dot)} />
-                      <span className="font-mono text-3xs tabular-nums text-slate-600">{fmtTime(event.ts)}</span>
+                      <span className="font-mono text-xs tabular-nums text-slate-400">{fmtTime(event.ts)}</span>
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="truncate text-[12.5px] font-medium text-slate-200">{event.title}</span>
+                        <span className="truncate text-[13px] font-semibold text-slate-100">{event.title}</span>
                         {event.entity_code ? (
-                          <span className="shrink-0 rounded border border-line bg-ink-700 px-1 py-px font-mono text-3xs text-slate-500">
+                          <span className="shrink-0 rounded-md border border-line bg-ink-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
                             {event.entity_code}
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-0.5 truncate text-[11px] text-slate-500">{event.message}</p>
+                      <p className="mt-0.5 truncate text-xs text-slate-400">{event.message}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-3xs uppercase tracking-[0.06em] text-slate-700">{fmtAgo(event.ts)}</span>
+                    <span className="shrink-0 font-sans text-xs text-slate-400">{fmtAgo(event.ts)}</span>
                   </div>
                 );
               })}
@@ -331,21 +332,21 @@ export function OverviewPage() {
           </Panel>
         </div>
 
-        <div className="space-y-3 xl:col-span-4">
+        <div className="space-y-5 xl:col-span-4">
           <Panel>
-            <PanelHeader title="Resource utilisation" description="Crane · truck · driver · dock · storage (live)." icon={<Gauge size={15} />} />
-            <div className="space-y-3 px-4 py-3.5">
+            <PanelHeader title="Resource Utilisation" description="Cranes · trucks · drivers · berths · storage." icon={<Gauge size={16} />} />
+            <div className="space-y-3.5 p-5">
               {utilization.map((row) => (
                 <div key={row.name}>
-                  <div className="flex items-center justify-between text-[11.5px]">
-                    <span className="text-slate-400">{row.name}</span>
-                    <span className="font-mono tabular-nums text-slate-200">{row.value.toFixed(1)}%</span>
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span className="text-slate-300">{row.name}</span>
+                    <span className="font-mono font-semibold tabular-nums text-slate-100">{row.value.toFixed(1)}%</span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-ink-600">
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-ink-800">
                     <div
                       className={cn(
-                        "h-full rounded-full",
-                        row.value >= 90 ? "bg-red-400" : row.value >= 75 ? "bg-amber-400" : "bg-signal-cyan",
+                        "h-full rounded-full transition-all duration-300",
+                        row.value >= 90 ? "bg-red-500" : row.value >= 75 ? "bg-amber-500" : "bg-marine-500",
                       )}
                       style={{ width: `${Math.max(2, row.value)}%` }}
                     />
@@ -358,85 +359,86 @@ export function OverviewPage() {
           <Panel>
             <PanelHeader
               title="Berth board"
-              description="Usable berths and their current vessel."
-              icon={<Anchor size={15} />}
+              description="Active berths and assigned vessels."
+              icon={<Anchor size={16} />}
               action={
-                <Link to="/app/ships" className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-500 hover:text-slate-300">
-                  Manage
+                <Link to="/app/ships" className="font-sans text-xs font-semibold text-marine-500 hover:text-marine-600 dark:text-marine-400">
+                  Manage berths
                 </Link>
               }
             />
-            <div className="divide-y divide-line/60">
+            <div className="divide-y divide-line">
               {data.charts.dock_status.map((dock) => (
-                <div key={dock.code} className="flex items-center gap-3 px-4 py-2.5">
-                  <span className="flex h-7 w-9 items-center justify-center rounded border border-line bg-ink-900/60 font-mono text-[10px] text-slate-300">
+                <div key={dock.code} className="flex items-center gap-3.5 px-5 py-3 transition-colors hover:bg-ink-700/40">
+                  <span className="flex h-8 w-10 items-center justify-center rounded-lg border border-line bg-ink-800 font-mono text-xs font-bold text-slate-100">
                     {dock.code}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[12px] text-slate-300">{dock.name}</div>
-                    <div className="truncate font-mono text-3xs text-slate-600">
-                      {dock.ship ? `${dock.ship.code} · ${dock.ship.name}` : "No vessel assigned"}
+                    <div className="truncate text-[13px] font-semibold text-slate-100">{dock.name}</div>
+                    <div className="truncate font-sans text-xs text-slate-400">
+                      {dock.ship ? `${dock.ship.code} · ${dock.ship.name}` : "Berth available · no vessel"}
                     </div>
                   </div>
-                  <Badge className={cn("normal-case tracking-[0.04em]", DOCK_STATUS_STYLE[dock.status])}>{dock.status}</Badge>
+                  <Badge className={cn("capitalize font-medium", DOCK_STATUS_STYLE[dock.status])}>{dock.status}</Badge>
                 </div>
               ))}
             </div>
           </Panel>
 
           <Panel>
-            <PanelHeader title="Pending dispatch" description="Outbound moves awaiting completion." icon={<Truck size={15} />} />
+            <PanelHeader title="Pending dispatch" description="Outbound moves awaiting gate clearance." icon={<Truck size={16} />} />
             {pendingDispatches.length === 0 ? (
               <EmptyState title="No open dispatches" description="Every outbound manifest has cleared the gate." />
             ) : (
-              <div className="divide-y divide-line/60">
+              <div className="divide-y divide-line">
                 {pendingDispatches.map((dispatch) => (
-                  <div key={dispatch.code} className="flex items-center gap-3 px-4 py-2.5">
-                    <span className="flex h-7 w-7 items-center justify-center rounded border border-line bg-ink-900/60">
-                      <Truck size={12} className="text-slate-500" />
+                  <div key={dispatch.code} className="flex items-center gap-3.5 px-5 py-3 transition-colors hover:bg-ink-700/40">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-ink-800 text-slate-400">
+                      <Truck size={14} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 text-[12px] text-slate-300">
-                        <span className="font-mono text-[11px] text-slate-400">{dispatch.code}</span>
-                        <span className="uppercase text-slate-600">·</span>
-                        <span className="truncate">{dispatch.destination}</span>
+                      <div className="flex items-center gap-2 text-[13px] text-slate-100">
+                        <span className="font-mono text-xs font-bold text-slate-300">{dispatch.code}</span>
+                        <span className="text-slate-400">·</span>
+                        <span className="truncate font-medium">{dispatch.destination}</span>
                       </div>
-                      <div className="font-mono text-3xs uppercase tracking-[0.06em] text-slate-600">
+                      <div className="font-sans text-xs text-slate-400">
                         {dispatch.mode} · {dispatch.container_count} box{dispatch.container_count === 1 ? "" : "es"} · {fmtTime(dispatch.scheduled_departure)}
                       </div>
                     </div>
-                    <Badge className={cn("normal-case tracking-[0.04em]", SEVERITY_STYLE.info.bg, SEVERITY_STYLE.info.border, SEVERITY_STYLE.info.text)}>
+                    <Badge className={cn("capitalize font-medium", SEVERITY_STYLE.info.bg, SEVERITY_STYLE.info.border, SEVERITY_STYLE.info.text)}>
                       {dispatch.status}
                     </Badge>
                   </div>
                 ))}
               </div>
             )}
-            <div className="border-t border-line px-4 py-2">
-              <Link to="/app/warehouse" className="flex items-center justify-between font-mono text-3xs uppercase tracking-[0.08em] text-slate-500 hover:text-slate-300">
-                Warehouse & dispatch <ArrowUpRight size={12} />
+            <div className="border-t border-line px-5 py-2.5 bg-ink-900/30">
+              <Link to="/app/warehouse" className="flex items-center justify-between font-sans text-xs font-semibold text-marine-500 hover:text-marine-600 dark:text-marine-400">
+                <span>View all warehouse & dispatch</span>
+                <ArrowUpRight size={13} />
               </Link>
             </div>
           </Panel>
 
           <Panel>
-            <PanelHeader title="Storage occupancy" description="Legacy stock plus tracked receipts." icon={<WarehouseIcon size={15} />} />
-            <div className="space-y-3.5 px-4 py-3.5">
+            <PanelHeader title="Storage occupancy" description="Legacy stock plus tracked receipts." icon={<WarehouseIcon size={16} />} />
+            <div className="space-y-4 p-5">
               {warehouses.map((warehouse) => (
                 <div key={warehouse.code}>
-                  <div className="flex items-center justify-between text-[11.5px]">
-                    <span className="flex items-center gap-1.5 text-slate-300">
-                      <ContainerIcon size={12} className="text-slate-500" />
-                      {warehouse.code} · {warehouse.zone}
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span className="flex items-center gap-2 text-slate-200">
+                      <ContainerIcon size={14} className="text-slate-400" />
+                      <span className="font-semibold text-slate-100">{warehouse.code}</span> · {warehouse.zone}
                     </span>
-                    <span className="font-mono tabular-nums text-slate-400">
+                    <span className="font-mono tabular-nums text-slate-300">
                       {warehouse.occupancy}/{warehouse.capacity_teu}
-                      <span className={cn("ml-1.5", warehouse.above_threshold ? "text-amber-300" : "text-slate-600")}>{warehouse.utilization}%</span>
+                      <span className={cn("ml-2 font-bold", warehouse.above_threshold ? "text-amber-500" : "text-emerald-500")}>({warehouse.utilization}%)</span>
                     </span>
                   </div>
-                  <div className="relative mt-1.5 h-2 overflow-hidden rounded-full bg-ink-600">
+                  <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-ink-800">
                     <div
-                      className={cn("h-full rounded-full", warehouse.utilization >= 95 ? "bg-red-400" : warehouse.above_threshold ? "bg-amber-400" : "bg-emerald-400")}
+                      className={cn("h-full rounded-full transition-all duration-300", warehouse.utilization >= 95 ? "bg-red-500" : warehouse.above_threshold ? "bg-amber-500" : "bg-emerald-500")}
                       style={{ width: `${warehouse.utilization}%` }}
                     />
                     <span className="absolute inset-y-0 w-px bg-slate-400" style={{ left: `${warehouse.threshold}%` }} />

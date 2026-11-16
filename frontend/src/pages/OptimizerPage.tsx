@@ -69,15 +69,15 @@ export function OptimizerPage() {
   });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Operations · decision support"
-        title="Resource optimizer"
-        description="Versioned, explainable allocation: feasibility is checked first, then weighted scores rank the feasible package. You accept, override with a reason, or recalculate — the engine never commits on its own."
+        eyebrow="Operations · Intelligent Decision Support"
+        title="Resource Optimizer"
+        description="Explainable, constraint-aware allocation engine. Evaluates physical compatibility, congestion, crane reach, truck payload, and yard capacity before ranking feasible operational packages."
         meta={
           <>
-            <Badge className="border-cyan-400/25 bg-cyan-400/[0.07] text-cyan-300">Hard constraints first</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-600">score = Σ factor × weight</span>
+            <Badge className="border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold">Hard constraints first</Badge>
+            <span className="font-sans text-xs text-slate-400">Score = Σ factor × weight · Operator approval required</span>
           </>
         }
       />

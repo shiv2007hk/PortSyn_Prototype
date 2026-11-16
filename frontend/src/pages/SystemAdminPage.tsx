@@ -81,23 +81,23 @@ export function SystemAdminPage() {
   const simClock = settingsQuery.data?.sim_clock ?? { running: true, speed: 1.0 };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <PageIntro
-        eyebrow="Administration · Terminal Authority"
-        title="System configuration & role management"
+        eyebrow="Administration · Terminal Authority Console"
+        title="System & Role Management"
         description="Super Admin central console for user role assignments, port health weight formulas, live simulation engine controls, and immutable operational audit logs."
         meta={
           <>
-            <Badge className="border-purple-500/30 bg-purple-500/10 text-purple-300">Super Admin Mode</Badge>
-            <span className="font-mono text-3xs uppercase tracking-[0.08em] text-slate-500">
-              6 Roles Active · RBAC Enforced
+            <Badge className="border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400 font-semibold">Super Admin Mode</Badge>
+            <span className="font-sans text-xs text-slate-400">
+              6 Roles Active · Server-side RBAC Enforced
             </span>
           </>
         }
         actions={
           <div className="flex items-center gap-2">
             <Button variant="danger" size="sm" onClick={() => setResetOpen(true)}>
-              <RotateCcw size={13} /> Reset Demo Dataset
+              <RotateCcw size={14} /> Reset Demo Dataset
             </Button>
           </div>
         }

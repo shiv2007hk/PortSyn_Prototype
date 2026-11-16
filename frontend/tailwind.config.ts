@@ -106,13 +106,14 @@ export default {
         "3xs": ["9px", { lineHeight: "12px", letterSpacing: "0.1em" }],
       },
       borderRadius: {
-        panel: "12px",
-        card: "16px",
+        panel: "14px",
+        card: "18px",
       },
       boxShadow: {
-        panel: "0 1px 0 0 rgb(var(--shadow-inset) / 0.55) inset, 0 18px 40px -34px rgb(var(--shadow-color) / 0.5)",
-        float: "0 28px 70px -38px rgb(var(--shadow-color) / 0.55)",
-        lift: "0 22px 55px -32px rgb(var(--shadow-color) / 0.5)",
+        panel: "0 1px 3px 0 rgb(15 28 48 / 0.04), 0 1px 2px -1px rgb(15 28 48 / 0.04)",
+        card: "0 4px 6px -1px rgb(15 28 48 / 0.05), 0 2px 4px -2px rgb(15 28 48 / 0.05)",
+        float: "0 12px 28px -6px rgb(15 28 48 / 0.12), 0 8px 12px -6px rgb(15 28 48 / 0.08)",
+        lift: "0 8px 20px -4px rgb(15 28 48 / 0.08)",
       },
       backgroundImage: {
         grid: "linear-gradient(rgb(var(--grid-line) / 0.6) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--grid-line) / 0.6) 1px, transparent 1px)",
