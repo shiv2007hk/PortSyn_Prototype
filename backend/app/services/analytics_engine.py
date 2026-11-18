@@ -93,8 +93,8 @@ def _counts(db: Session) -> dict[str, Any]:
     }
 
 
-def health(db: Session) -> dict[str, Any]:
-    c = _counts(db)
+def health(db: Session, counts_cache: dict[str, Any] | None = None) -> dict[str, Any]:
+    c = counts_cache if counts_cache is not None else _counts(db)
     weights = get_health_weights(db)
     ratio = len(c["occupied_docks"]) / len(c["usable_docks"]) if c["usable_docks"] else 1.0
     components_map = {
@@ -167,26 +167,33 @@ def _period_series(db: Session, days: int) -> list[dict]:
         day = (start + timedelta(days=offset)).date()
         buckets[day] = {"date": day.isoformat(), "arrivals": 0, "throughput": 0, "dispatches": 0, "alerts": 0}
 
-    for event in db.query(OperationalEvent).filter(OperationalEvent.ts >= start).all():
-        day = event.ts.date()
-        if day in buckets and event.type == "ship_arrived":
+    # Selective column queries to avoid hydrating entire model instances into ORM
+    for (event_ts,) in (
+        db.query(OperationalEvent.ts)
+        .filter(OperationalEvent.ts >= start, OperationalEvent.type == "ship_arrived")
+        .all()
+    ):
+        day = event_ts.date()
+        if day in buckets:
             buckets[day]["arrivals"] += 1
-    for event in (
-        db.query(ContainerEvent)
+    for (event_ts,) in (
+        db.query(ContainerEvent.ts)
         .filter(ContainerEvent.ts >= start, ContainerEvent.to_status == "delivered")
         .all()
     ):
-        day = event.ts.date()
+        day = event_ts.date()
         if day in buckets:
             buckets[day]["throughput"] += 1
-    for dispatch in db.query(Dispatch).filter(Dispatch.completed_at >= start).all():
-        day = dispatch.completed_at.date()
-        if day in buckets:
-            buckets[day]["dispatches"] += 1
-    for alert in db.query(Alert).filter(Alert.created_at >= start).all():
-        day = alert.created_at.date()
-        if day in buckets:
-            buckets[day]["alerts"] += 1
+    for (comp_ts,) in db.query(Dispatch.completed_at).filter(Dispatch.completed_at >= start).all():
+        if comp_ts:
+            day = comp_ts.date()
+            if day in buckets:
+                buckets[day]["dispatches"] += 1
+    for (created_ts,) in db.query(Alert.created_at).filter(Alert.created_at >= start).all():
+        if created_ts:
+            day = created_ts.date()
+            if day in buckets:
+                buckets[day]["alerts"] += 1
     return list(buckets.values())
 
 
@@ -212,8 +219,8 @@ def _aggregate(rows: list[dict], granularity: str) -> list[dict]:
     return list(grouped.values())
 
 
-def kpi_metrics(db: Session, days: int = 7) -> dict[str, Any]:
-    c = _counts(db)
+def kpi_metrics(db: Session, days: int = 7, counts_cache: dict[str, Any] | None = None) -> dict[str, Any]:
+    c = counts_cache if counts_cache is not None else _counts(db)
     now = utcnow()
     start = _day_start(now) - timedelta(days=days - 1)
     turned = [s for s in c["ships"] if s.arrived_at and s.departed_at]
@@ -270,9 +277,9 @@ def kpi_metrics(db: Session, days: int = 7) -> dict[str, Any]:
 
 def dashboard(db: Session) -> dict[str, Any]:
     c = _counts(db)
-    metrics = kpi_metrics(db, 7)
+    metrics = kpi_metrics(db, 7, counts_cache=c)
     series = _period_series(db, 7)
-    health_data = health(db)
+    health_data = health(db, counts_cache=c)
     recent = (
         db.query(OperationalEvent)
         .order_by(OperationalEvent.ts.desc(), OperationalEvent.id.desc())

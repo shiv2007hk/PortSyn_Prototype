@@ -131,6 +131,7 @@ export function AlertsMaintenancePage() {
   const summary = useAlertSummary();
   const alerts = useAlerts({ severity: severity || undefined, status: status || undefined, page_size: 100 });
   const maintenance = useMaintenance();
+  const resources = useResources();
 
   const update = useMutation<Alert | MaintenanceTask, Error, { id: number; action: "acknowledge" | "resolve" | "maintenance" }>({
     mutationFn: ({ id, action }) => {

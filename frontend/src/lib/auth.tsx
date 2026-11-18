@@ -26,9 +26,18 @@ const AuthContext = createContext<AuthValue>({
   refresh: async () => {},
 });
 
+const USER_CACHE_KEY = "portsync_cached_user";
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const [user, setUser] = useState<AuthUser | null>(() => {
+    try {
+      const cached = sessionStorage.getItem(USER_CACHE_KEY);
+      return cached ? JSON.parse(cached) : null;
+    } catch {
+      return null;
+    }
+  });
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
@@ -36,9 +45,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const session = await api.auth.me();
       setCsrfToken(session.csrf_token);
       setUser(session.user);
+      try {
+        sessionStorage.setItem(USER_CACHE_KEY, JSON.stringify(session.user));
+      } catch {
+        /* storage full or blocked */
+      }
     } catch {
       setCsrfToken(null);
       setUser(null);
+      try {
+        sessionStorage.removeItem(USER_CACHE_KEY);
+      } catch {
+        /* ignore */
+      }
     } finally {
       setLoading(false);
     }
@@ -52,6 +71,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const onUnauthorized = () => {
       setCsrfToken(null);
       setUser(null);
+      try {
+        sessionStorage.removeItem(USER_CACHE_KEY);
+      } catch {
+        /* ignore */
+      }
       queryClient.clear();
     };
     window.addEventListener("portsync:unauthorized", onUnauthorized);
@@ -64,6 +88,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setCsrfToken(session.csrf_token);
       queryClient.clear();
       setUser(session.user);
+      try {
+        sessionStorage.setItem(USER_CACHE_KEY, JSON.stringify(session.user));
+      } catch {
+        /* ignore */
+      }
       return session.user;
     },
     [queryClient],
@@ -75,6 +104,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setCsrfToken(session.csrf_token);
       queryClient.clear();
       setUser(session.user);
+      try {
+        sessionStorage.setItem(USER_CACHE_KEY, JSON.stringify(session.user));
+      } catch {
+        /* ignore */
+      }
       return session.user;
     },
     [queryClient],
@@ -86,6 +120,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setCsrfToken(null);
       setUser(null);
+      try {
+        sessionStorage.removeItem(USER_CACHE_KEY);
+      } catch {
+        /* ignore */
+      }
       queryClient.clear();
     }
   }, [queryClient]);

@@ -210,6 +210,7 @@ function NavBar() {
 function Hero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -222,9 +223,18 @@ function Hero() {
     return () => preference.removeEventListener?.("change", onChange);
   }, []);
 
+  // Defer video loading until after initial page paint and critical layout
+  useEffect(() => {
+    if (reduceMotion) return;
+    const timer = setTimeout(() => {
+      setVideoReady(true);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, [reduceMotion]);
+
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !videoReady) return;
     const applyPlaybackRate = () => {
       video.playbackRate = 1.75;
     };
@@ -235,16 +245,25 @@ function Hero() {
       video.removeEventListener("play", applyPlaybackRate);
       video.removeEventListener("loadedmetadata", applyPlaybackRate);
     };
-  }, [videoFailed]);
+  }, [videoFailed, videoReady]);
 
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#050f1a] pt-20">
-      {!videoFailed ? (
+      {/* Instant, lightweight high-quality poster fallback to eliminate layout shift */}
+      <img
+        src="/images/port-approach.jpg"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-700"
+      />
+
+      {!videoFailed && !reduceMotion && videoReady ? (
         <video
           ref={videoRef}
           className="hero-video pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
-          autoPlay={!reduceMotion}
-          loop={!reduceMotion}
+          autoPlay
+          loop
           muted
           playsInline
           preload="metadata"
@@ -257,9 +276,9 @@ function Hero() {
         >
           <source src="/videos/portsync-cinematic-port.mp4" type="video/mp4" />
         </video>
-      ) : (
+      ) : videoFailed || reduceMotion ? (
         <ShipScene className="absolute inset-x-0 bottom-0 z-0 h-[66%] min-h-[340px]" />
-      )}
+      ) : null}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,var(--hero-overlay-start)_0%,var(--hero-overlay-mid)_48%,var(--hero-overlay-end)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-48 bg-gradient-to-b from-[var(--hero-top-grad)] to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-36 bg-gradient-to-t from-[var(--hero-bottom-grad)] via-[var(--hero-bottom-grad)]/50 to-transparent" />

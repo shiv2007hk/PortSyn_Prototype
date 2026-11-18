@@ -19,6 +19,10 @@ const KIND_OPTIONS = [
 export function OptimizerPage() {
   const ships = useShips({ include_departed: false, page_size: 100 });
   const docks = useDocks();
+  const history = useQuery({
+    queryKey: [...keys.allocations, "optimizer-history"],
+    queryFn: () => api.allocations.history({ page_size: 8 }),
+  });
   const [shipCode, setShipCode] = useState("");
   const [kind, setKind] = useState<"full" | "dock" | "resources">("full");
   const [dockCode, setDockCode] = useState("");
@@ -61,11 +65,6 @@ export function OptimizerPage() {
       queryClient.invalidateQueries();
     },
     onError: (error) => toast.error("Plan could not be applied", { description: error.message }),
-  });
-
-  const history = useQuery({
-    queryKey: [...keys.allocations, "optimizer-history"],
-    queryFn: () => api.allocations.history({ page_size: 8 }),
   });
 
   return (

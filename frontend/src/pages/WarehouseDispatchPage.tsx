@@ -313,6 +313,7 @@ function CreateDispatchDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 export function WarehouseDispatchPage() {
   const warehouses = useWarehouses();
   const dispatches = useDispatches({ page_size: 100 });
+  const readyDispatch = useReadyDispatch();
   const [settingsFor, setSettingsFor] = useState<Warehouse | null>(null);
   const [assignFor, setAssignFor] = useState<Warehouse | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
