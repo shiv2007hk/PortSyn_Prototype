@@ -12,9 +12,7 @@ function Shell() {
   const { theme } = useTheme();
   return (
     <>
-      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <App />
-      </BrowserRouter>
+      <App />
       <Toaster
         theme={theme}
         position="top-right"
@@ -35,11 +33,13 @@ function Shell() {
 export function Root() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <ThemeProvider>
-          <Shell />
-        </ThemeProvider>
-      </AuthProvider>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AuthProvider>
+          <ThemeProvider>
+            <Shell />
+          </ThemeProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </QueryClientProvider>
   );
 }

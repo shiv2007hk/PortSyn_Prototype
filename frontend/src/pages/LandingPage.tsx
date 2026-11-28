@@ -29,7 +29,7 @@ import { LogoMark } from "@/components/layout/Logo";
 import { ShipScene } from "@/components/landing/ShipScene";
 import { FeatureOrbit } from "@/components/landing/FeatureOrbit";
 import { CountUp, Reveal, useScrollFlag } from "@/components/landing/Reveal";
-import { ThemeProvider, useLandingTheme } from "@/lib/theme";
+import { useLandingTheme } from "@/lib/theme";
 
 const NAV = [
   { href: "#platform", label: "Platform" },
@@ -155,7 +155,7 @@ function NavBar() {
             className={cn(
               "inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[12.5px] font-semibold transition-all hover:-translate-y-0.5",
               scrolled
-                ? "bg-marine-600 text-white shadow-[0_10px_24px_-14px_rgba(37,99,235,0.9)] hover:bg-marine-500"
+                ? "bg-marine-600 text-ink-950 shadow-[0_10px_24px_-14px_rgba(37,99,235,0.9)] hover:bg-marine-500"
                 : "bg-white text-[#102A43] hover:bg-[#EAF4FA]",
             )}
           >
@@ -197,7 +197,7 @@ function NavBar() {
             <Link to={user ? "/app" : "/login"} className="flex-1 rounded-lg border border-line px-3 py-2 text-center text-[12.5px] text-slate-200">
               {user ? "Workspace" : "Log in"}
             </Link>
-            <Link to={user ? "/app" : "/signup"} className="flex-1 rounded-lg bg-marine-600 px-3 py-2 text-center text-[12.5px] font-medium text-white">
+            <Link to={user ? "/app" : "/signup"} className="flex-1 rounded-lg bg-marine-600 px-3 py-2 text-center text-[12.5px] font-medium text-ink-950">
               {user ? "Open" : "Get started"}
             </Link>
           </div>
@@ -344,9 +344,9 @@ function Hero() {
 
 function Intro() {
   const rows = [
-    { label: "VESSEL ARRIVAL", value: "2 ready", state: "READY", stateClass: "text-emerald-300 bg-emerald-300/10" },
-    { label: "BERTH COMPATIBILITY", value: "6 / 6 eligible", state: "PASS", stateClass: "text-cyan-300 bg-cyan-300/10" },
-    { label: "CRANE PRESSURE", value: "Low · 4 available", state: "STABLE", stateClass: "text-emerald-300 bg-emerald-300/10" },
+    { label: "VESSEL ARRIVAL", value: "2 ready", state: "READY", stateClass: "text-[var(--status-success)] bg-emerald-300/10" },
+    { label: "BERTH COMPATIBILITY", value: "6 / 6 eligible", state: "PASS", stateClass: "text-[var(--accent-cyan)] bg-cyan-300/10" },
+    { label: "CRANE PRESSURE", value: "Low · 4 available", state: "STABLE", stateClass: "text-[var(--status-success)] bg-emerald-300/10" },
   ];
 
   return (
@@ -380,11 +380,11 @@ function Intro() {
           </Reveal>
 
           <Reveal delay={100} className="relative">
-            <div className="operation-model relative overflow-hidden rounded-[18px] border border-white/[0.12] bg-[#0A1D2C] shadow-[0_34px_90px_-48px_rgba(0,0,0,0.95)]">
+            <div className="operation-model relative overflow-hidden rounded-[18px] border border-line bg-[var(--schematic-card)] shadow-[0_34px_90px_-48px_rgba(0,0,0,0.95)]">
               <div className="h-[2px] bg-gradient-to-r from-[#26B7D3] via-[#5CD9E8] to-transparent" />
-              <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] px-4 py-4 sm:px-5">
+              <div className="flex items-start justify-between gap-4 border-b border-line px-4 py-4 sm:px-5">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-300/15 bg-cyan-300/[0.07] text-[#7FDCEB]">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[rgb(var(--signal-cyan)/0.3)] bg-[rgb(var(--signal-cyan)/0.08)] text-[var(--accent-cyan)]">
                     <Ship size={17} />
                   </span>
                   <div className="min-w-0">
@@ -392,8 +392,8 @@ function Intro() {
                     <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">Mumbai Port · INBOM-T2</p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-cyan-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse-dot" /> Synced
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[rgb(var(--signal-cyan)/0.3)] bg-[rgb(var(--signal-cyan)/0.08)] px-2 py-1 font-mono text-[8px] uppercase tracking-[0.1em] text-[var(--accent-cyan)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)] animate-pulse-dot" /> Synced
                 </span>
               </div>
 
@@ -403,7 +403,7 @@ function Intro() {
                     <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-slate-500">Current vessel</p>
                     <div className="mt-1.5 flex items-center gap-2">
                       <span className="font-mono text-[13px] font-medium text-slate-100 sm:text-[14px]">SH-104 · MV Konkan Star</span>
-                      <span className="rounded bg-cyan-300/10 px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-cyan-200">Approach</span>
+                      <span className="rounded bg-[rgb(var(--signal-cyan)/0.1)] px-1.5 py-0.5 font-mono text-[7.5px] uppercase tracking-[0.1em] text-[var(--accent-cyan)]">Approach</span>
                     </div>
                   </div>
                   <div className="text-left sm:text-right">
@@ -418,16 +418,16 @@ function Intro() {
                     { label: "Berth 03", status: "Available", active: false },
                     { label: "Berth 04", status: "Recommended", active: true },
                   ].map((berth) => (
-                    <div key={berth.label} className={cn("rounded-lg border px-2.5 py-2.5", berth.active ? "border-cyan-400/55 bg-cyan-300/[0.09]" : "border-white/[0.08] bg-white/[0.025]")}>
-                      <p className={cn("font-mono text-[9px] sm:text-[10px]", berth.active ? "text-cyan-100" : "text-slate-300")}>{berth.label}</p>
-                      <p className={cn("mt-1 text-[8px] sm:text-[9px]", berth.active ? "text-cyan-300" : "text-slate-500")}>{berth.status}</p>
+                    <div key={berth.label} className={cn("rounded-lg border px-2.5 py-2.5", berth.active ? "border-[rgb(var(--signal-cyan)/0.55)] bg-[rgb(var(--signal-cyan)/0.09)]" : "border-line bg-ink-800/40")}>
+                      <p className={cn("font-mono text-[9px] sm:text-[10px]", berth.active ? "text-[var(--accent-cyan)]" : "text-slate-300")}>{berth.label}</p>
+                      <p className={cn("mt-1 text-[8px] sm:text-[9px]", berth.active ? "text-[var(--accent-cyan)]" : "text-slate-500")}>{berth.status}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-4 space-y-2.5">
                   {rows.map((row) => (
-                    <div key={row.label} className="flex items-center justify-between gap-3 border-t border-white/[0.06] pt-2.5">
+                    <div key={row.label} className="flex items-center justify-between gap-3 border-t border-line pt-2.5">
                       <div className="min-w-0">
                         <p className="font-mono text-[8px] uppercase tracking-[0.11em] text-slate-500">{row.label}</p>
                         <p className="mt-1 text-[11px] text-slate-200">{row.value}</p>
@@ -437,8 +437,8 @@ function Intro() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-3 font-mono text-[8px] uppercase tracking-[0.1em] text-slate-500">
-                  <span className="inline-flex items-center gap-1.5"><Activity size={10} className="text-cyan-300" /> Deterministic simulator</span>
+                <div className="mt-4 flex items-center justify-between gap-4 border-t border-line pt-3 font-mono text-[8px] uppercase tracking-[0.1em] text-slate-500">
+                  <span className="inline-flex items-center gap-1.5"><Activity size={10} className="text-[var(--accent-cyan)]" /> Deterministic simulator</span>
                   <span>Sample terminal state</span>
                 </div>
               </div>
@@ -499,7 +499,7 @@ function About() {
                   <div className="group flex gap-4 border-t border-line py-4 transition-colors hover:bg-ink-800/35 sm:gap-5 sm:py-5">
                     <span className="mt-1 font-mono text-[10px] text-marine-400">0{index + 1}</span>
                     <div>
-                      <h3 className="font-display text-[15px] font-medium text-slate-100 transition-colors group-hover:text-cyan-300 sm:text-[16px]">{pillar.title}</h3>
+                      <h3 className="font-display text-[15px] font-medium text-slate-100 transition-colors group-hover:text-[var(--accent-cyan)] sm:text-[16px]">{pillar.title}</h3>
                       <p className="mt-1.5 max-w-[45ch] text-[11.5px] leading-relaxed text-slate-400 sm:text-[12px]">{pillar.copy}</p>
                     </div>
                   </div>
@@ -509,14 +509,14 @@ function About() {
           </div>
 
           <Reveal delay={100}>
-            <div id="operations" className="port-schematic scroll-mt-24 overflow-hidden rounded-[16px] border border-white/[0.11] bg-[#081B2A] shadow-[0_38px_90px_-54px_rgba(0,0,0,0.95)]">
-              <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3 sm:px-5">
+            <div id="operations" className="port-schematic scroll-mt-24 overflow-hidden rounded-[16px] border border-line bg-[var(--schematic-card)] shadow-[0_38px_90px_-54px_rgba(0,0,0,0.95)]">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <Map size={13} className="shrink-0 text-[#7FC4DF]" />
-                  <span className="truncate font-mono text-[8.5px] uppercase tracking-[0.13em] text-[#9DB9CA] sm:text-[9px]">Port terminal · network view</span>
+                  <Map size={13} className="shrink-0 text-[var(--accent-cyan)]" />
+                  <span className="truncate font-mono text-[8.5px] uppercase tracking-[0.13em] text-slate-500 sm:text-[9px]">Port terminal · network view</span>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-300/[0.08] px-2 py-1 font-mono text-[7.5px] uppercase tracking-[0.1em] text-emerald-200">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse-dot" /> Connected
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[rgb(var(--signal-green)/0.1)] px-2 py-1 font-mono text-[7.5px] uppercase tracking-[0.1em] text-[var(--status-success)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-success)] animate-pulse-dot" /> Connected
                 </span>
               </div>
 
@@ -613,12 +613,12 @@ function About() {
                 <circle cx="496" cy="360" r="3" fill="#54CFE1" />
               </svg>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   {[
-                    { color: "bg-cyan-300", label: "Vessel route" },
-                    { color: "bg-blue-400", label: "Equipment" },
-                    { color: "bg-emerald-300", label: "Available" },
+                    { color: "bg-[var(--accent-cyan)]", label: "Vessel route" },
+                    { color: "bg-[var(--accent-blue)]", label: "Equipment" },
+                    { color: "bg-[var(--status-success)]", label: "Available" },
                   ].map((item) => (
                     <span key={item.label} className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-slate-500">
                       <span className={cn("h-1.5 w-1.5 rounded-full", item.color)} /> {item.label}
@@ -654,9 +654,9 @@ function Capabilities() {
         <div className="mt-9 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
           {FEATURES.map((feature, index) => (
             <Reveal key={feature.title} delay={(index % 5) * 45} className="h-full">
-              <article className="group relative flex h-full min-h-[142px] flex-col overflow-hidden rounded-[12px] border border-line bg-ink-800/65 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/35 hover:bg-ink-800 sm:min-h-[150px] sm:p-4">
+              <article className="group relative flex h-full min-h-[142px] flex-col overflow-hidden rounded-[12px] border border-line bg-ink-800/65 p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[rgb(var(--signal-cyan)/0.35)] hover:bg-ink-800 sm:min-h-[150px] sm:p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-ink-900 text-marine-400 transition-colors group-hover:border-cyan-300/30 group-hover:text-cyan-300">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-ink-900 text-marine-400 transition-colors group-hover:border-[rgb(var(--signal-cyan)/0.35)] group-hover:text-[var(--accent-cyan)]">
                     <feature.icon size={14} />
                   </span>
                   <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-slate-700">{String(index + 1).padStart(2, "0")}</span>
@@ -672,7 +672,7 @@ function Capabilities() {
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
           <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-slate-600">Connected modules / Shared terminal state / Audited actions</span>
-          <Link to="/login" className="group inline-flex items-center gap-1.5 text-[11px] font-medium text-marine-400 transition-colors hover:text-cyan-300">
+          <Link to="/login" className="group inline-flex items-center gap-1.5 text-[11px] font-medium text-marine-400 transition-colors hover:text-[var(--accent-cyan)]">
             Explore the workspace <ArrowRight size={12} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -887,7 +887,7 @@ function Allocation() {
             {WORKFLOW.map((step, index) => (
               <Reveal key={step.title} delay={index * 80}>
                 <div className="group relative">
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-line bg-ink-900 text-marine-400 transition-colors group-hover:border-cyan-400/50 group-hover:text-cyan-400">
+                  <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-line bg-ink-900 text-marine-400 transition-colors group-hover:border-[rgb(var(--signal-cyan)/0.5)] group-hover:text-[var(--accent-cyan)]">
                     <step.icon size={17} />
                     <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-ink-700 font-mono text-[8px] text-slate-400">
                       {index + 1}
@@ -1153,9 +1153,5 @@ function LandingContent() {
 }
 
 export function LandingPage() {
-  return (
-    <ThemeProvider>
-      <LandingContent />
-    </ThemeProvider>
-  );
+  return <LandingContent />;
 }

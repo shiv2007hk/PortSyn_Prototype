@@ -129,7 +129,7 @@ export function AssistantDock() {
                   className={cn(
                     "max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed break-words whitespace-pre-wrap shadow-sm",
                     turn.role === "user"
-                      ? "bg-marine-500 text-white font-medium"
+                      ? "bg-marine-500 text-ink-950 font-medium"
                       : "border border-line bg-ink-800 text-slate-800 dark:text-white",
                   )}
                 >

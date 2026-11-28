@@ -76,7 +76,7 @@ export function AccessDenied({ path }: { path: string }) {
               key={p}
               type="button"
               onClick={() => navigate(p)}
-              className="rounded border border-line bg-ink-750 px-2 py-1 font-mono text-[11px] text-slate-300 transition-colors hover:border-marine-500 hover:text-white"
+              className="rounded border border-line bg-ink-750 px-2 py-1 font-mono text-[11px] text-slate-300 transition-colors hover:border-marine-500 hover:text-slate-50"
             >
               {ROUTE_NAMES[p] ?? p}
             </button>

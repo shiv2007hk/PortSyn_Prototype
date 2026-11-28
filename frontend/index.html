@@ -19,10 +19,11 @@
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem("portsync_theme") || localStorage.getItem("portsync_landing_theme");
-          var theme = saved === "light" || saved === "dark"
-            ? saved
-            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          var choice = localStorage.getItem("portsync_theme_choice");
+          var isApp = location.pathname.indexOf("/app") === 0;
+          var theme = choice === "light" || choice === "dark"
+            ? choice
+            : (isApp ? "light" : "dark");
           document.documentElement.classList.add(theme);
           document.documentElement.classList.add("theme-" + theme);
         } catch (e) {}

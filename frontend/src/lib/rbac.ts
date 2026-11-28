@@ -27,7 +27,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "admin@portsync.demo",
     badge: "Full Control",
     description: "Complete terminal authority, user & role admin, system configuration",
-    accent: "text-purple-400 border-purple-500/30 bg-purple-500/10",
+    accent: "text-purple-700 dark:text-purple-300 border-purple-500/30 bg-purple-500/10",
   },
   {
     role: "port_operator",
@@ -36,7 +36,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "operator@portsync.demo",
     badge: "Operations",
     description: "Ship arrivals & departures, berth scheduling, container lifecycle",
-    accent: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
+    accent: "text-cyan-700 dark:text-cyan-300 border-cyan-500/30 bg-cyan-500/10",
   },
   {
     role: "fleet_manager",
@@ -45,7 +45,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "fleet@portsync.demo",
     badge: "Fleet & Cranes",
     description: "Vehicles, drivers, cranes, equipment allocation & resource optimizer",
-    accent: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+    accent: "text-emerald-700 dark:text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
   },
   {
     role: "warehouse_manager",
@@ -54,7 +54,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "warehouse@portsync.demo",
     badge: "Storage & Dispatch",
     description: "Container storage, inventory management, warehouse zones & outbound dispatch",
-    accent: "text-amber-400 border-amber-500/30 bg-amber-500/10",
+    accent: "text-amber-700 dark:text-amber-300 border-amber-500/30 bg-amber-500/10",
   },
   {
     role: "maintenance_manager",
@@ -63,7 +63,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "maintenance@portsync.demo",
     badge: "Equipment Health",
     description: "Equipment diagnostics, maintenance schedules, repairs & predictive alerts",
-    accent: "text-rose-400 border-rose-500/30 bg-rose-500/10",
+    accent: "text-rose-700 dark:text-rose-300 border-rose-500/30 bg-rose-500/10",
   },
   {
     role: "supervisor",
@@ -72,7 +72,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     email: "priya.menon@portsync.demo",
     badge: "Terminal 2",
     description: "Terminal supervisor with full operational oversight and override capabilities",
-    accent: "text-sky-400 border-sky-500/30 bg-sky-500/10",
+    accent: "text-sky-700 dark:text-sky-300 border-sky-500/30 bg-sky-500/10",
   },
 ];
 

@@ -241,7 +241,7 @@ export function SystemAdminPage() {
                     onClick={() => clockMutation.mutate({ speed: spd })}
                     className={`rounded px-2.5 py-1 font-mono text-xs transition-colors ${
                       simClock.speed === spd
-                        ? "bg-marine-600 text-white"
+                        ? "bg-marine-600 text-ink-950"
                         : "border border-line bg-ink-850 text-slate-400 hover:text-slate-200"
                     }`}
                   >

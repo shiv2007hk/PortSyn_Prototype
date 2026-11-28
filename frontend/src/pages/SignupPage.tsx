@@ -67,13 +67,16 @@ export function SignupPage() {
       subtitle={
         <>
           Start with read-only access to the Terminal 2 demonstration workspace.
-          <span className="mt-1 block text-[11.5px] text-slate-500">Operator permissions are granted by a supervisor.</span>
+          <span className="auth-faint mt-1 block text-[11.5px]">Operator permissions are granted by a supervisor.</span>
         </>
       }
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-marine-400 transition-colors hover:text-marine-300">
+          <Link
+            to="/login"
+            className="font-medium text-[color:rgb(var(--auth-accent))] transition-colors hover:underline"
+          >
             Sign in
           </Link>
         </>
@@ -81,7 +84,10 @@ export function SignupPage() {
     >
       <form onSubmit={submit} className="space-y-4" noValidate>
         {serverError ? (
-          <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-500/30 bg-red-500/[0.07] px-3 py-2.5 text-[12px] leading-relaxed text-red-300">
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-[4px] border border-[color:rgb(var(--auth-danger)/0.35)] bg-[rgb(var(--auth-danger)/0.08)] px-3 py-2.5 text-[12px] leading-relaxed auth-danger"
+          >
             <AlertCircle size={15} className="mt-0.5 shrink-0" />
             <span>{serverError}</span>
           </div>
@@ -137,23 +143,23 @@ export function SignupPage() {
         />
 
         <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed text-slate-400">
+          <label className="auth-muted flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed">
             <input
               type="checkbox"
               checked={terms}
               onChange={(event) => setTerms(event.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-line-strong bg-ink-850 accent-marine-500"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-[3px] border-line-strong accent-[rgb(var(--auth-accent))]"
             />
             <span>
               I accept the demonstration terms and understand that operational data in this environment is simulated.
             </span>
           </label>
-          {errors.terms ? <p className="mt-1.5 text-[11px] text-red-400">{errors.terms}</p> : null}
-          <button type="button" onClick={() => setShowTerms((value) => !value)} className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] text-slate-500 hover:text-slate-300">
+          {errors.terms ? <p className="auth-danger mt-1.5 text-[11px]">{errors.terms}</p> : null}
+          <button type="button" onClick={() => setShowTerms((value) => !value)} className="auth-faint mt-1.5 inline-flex items-center gap-1 text-[10.5px] transition-colors hover:text-[color:rgb(var(--auth-fg))]">
             <Eye size={11} /> {showTerms ? "Hide" : "Read"} the terms summary
           </button>
           {showTerms ? (
-            <div className="mt-2 space-y-1.5 rounded-lg border border-line bg-ink-850 px-3 py-2.5 text-[11px] leading-relaxed text-slate-400">
+            <div className="auth-muted mt-2 space-y-1.5 rounded-[4px] border border-line px-3.5 py-3 text-[11px] leading-relaxed">
               <p className="flex gap-2"><Check size={12} className="mt-0.5 shrink-0 text-emerald-400" /> This is a demonstration terminal with synthetic operational data.</p>
               <p className="flex gap-2"><Check size={12} className="mt-0.5 shrink-0 text-emerald-400" /> New accounts receive read-only access and cannot modify port state.</p>
               <p className="flex gap-2"><Check size={12} className="mt-0.5 shrink-0 text-emerald-400" /> Sessions expire automatically and can be revoked by a supervisor.</p>
@@ -161,20 +167,16 @@ export function SignupPage() {
           ) : null}
         </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-marine-600 text-[13px] font-semibold text-white shadow-[0_16px_36px_-20px_rgba(37,99,235,0.9)] transition-all hover:bg-marine-500 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button type="submit" disabled={loading} className="auth-primary">
           {loading ? <Loader2 size={15} className="animate-spin" /> : null}
           {loading ? "Creating account…" : "Create account"}
           {!loading ? <ArrowRight size={14} /> : null}
         </button>
       </form>
 
-      <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-line bg-ink-850/70 px-3 py-2.5">
-        <ShieldCheck size={15} className="mt-0.5 shrink-0 text-cyan-400" />
-        <p className="text-[11px] leading-relaxed text-slate-500">
+      <div className="mt-6 flex items-start gap-2.5 rounded-[4px] border border-line px-3.5 py-3">
+        <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[color:rgb(var(--auth-accent))]" />
+        <p className="auth-muted text-[11px] leading-relaxed">
           Passwords are hashed on the server before storage. This form cannot create administrative accounts.
         </p>
       </div>

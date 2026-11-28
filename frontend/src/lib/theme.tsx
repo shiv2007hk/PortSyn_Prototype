@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 
 export type Theme = "dark" | "light";
 
@@ -8,60 +9,57 @@ interface ThemeContextValue {
   setTheme: (theme: Theme) => void;
 }
 
-const STORAGE_KEY = "portsync_theme";
-const LEGACY_STORAGE_KEY = "portsync_landing_theme";
+// Only an explicit toggle is persisted. Until then each area uses its route
+// default: dark for the public landing/login, light for the internal workspace.
+const CHOICE_KEY = "portsync_theme_choice";
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+export function defaultThemeForPath(pathname: string): Theme {
+  return pathname.startsWith("/app") ? "light" : "dark";
+}
+
+function readChoice(): Theme | null {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") {
-      return saved;
-    }
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
+    const saved = localStorage.getItem(CHOICE_KEY);
+    return saved === "light" || saved === "dark" ? saved : null;
   } catch {
-    // fallback
+    return null;
   }
-  return "light";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const { pathname } = useLocation();
+  const [choice, setChoice] = useState<Theme | null>(readChoice);
+  const theme = choice ?? defaultThemeForPath(pathname);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
-      localStorage.setItem(LEGACY_STORAGE_KEY, theme);
+      if (choice) {
+        localStorage.setItem(CHOICE_KEY, choice);
+      } else {
+        localStorage.removeItem(CHOICE_KEY);
+      }
     } catch {
       // ignore
     }
     const root = document.documentElement;
-    if (theme === "dark") {
-      root.classList.add("dark");
-      root.classList.remove("light");
-    } else {
-      root.classList.add("light");
-      root.classList.remove("dark");
-    }
-  }, [theme]);
+    root.classList.toggle("dark", theme === "dark");
+    root.classList.toggle("light", theme === "light");
+    root.classList.toggle("theme-dark", theme === "dark");
+    root.classList.toggle("theme-light", theme === "light");
+  }, [theme, choice]);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
-  };
-
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-  };
-
-  return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo<ThemeContextValue>(
+    () => ({
+      theme,
+      toggleTheme: () => setChoice(theme === "dark" ? "light" : "dark"),
+      setTheme: (newTheme) => setChoice(newTheme),
+    }),
+    [theme],
   );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
 export function useTheme() {
