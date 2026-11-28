@@ -130,7 +130,7 @@ export function AssistantDock() {
                     "max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed break-words whitespace-pre-wrap shadow-sm",
                     turn.role === "user"
                       ? "bg-marine-500 text-white font-medium"
-                      : "border border-line bg-ink-800 text-slate-800 dark:text-slate-200",
+                      : "border border-line bg-ink-800 text-slate-800 dark:text-white",
                   )}
                 >
                   {turn.content}
@@ -139,9 +139,9 @@ export function AssistantDock() {
                       {turn.meta.facts.map((fact) => (
                         <span
                           key={`${fact.label}-${fact.value}`}
-                          className="rounded border border-line bg-ink-900/70 px-1.5 py-0.5 font-mono text-3xs text-slate-600 dark:text-slate-400"
+                          className="rounded border border-line bg-ink-900/70 px-1.5 py-0.5 font-mono text-3xs text-slate-600 dark:text-slate-300"
                         >
-                          {fact.label}: <span className="font-semibold text-slate-800 dark:text-slate-200">{fact.value}</span>
+                          {fact.label}: <span className="font-semibold text-slate-800 dark:text-white">{fact.value}</span>
                         </span>
                       ))}
                     </div>
