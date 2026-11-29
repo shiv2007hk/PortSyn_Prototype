@@ -14,7 +14,7 @@ import {
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
-import { useDocks, useShip, useShips, queryClient, keys } from "@/lib/hooks";
+import { useDocks, useResources, useShip, useShips, useWarehouses, queryClient, keys } from "@/lib/hooks";
 import { cn, fmtAgo, fmtDateTime, fmtNumber, fmtTime, titleCase } from "@/lib/format";
 import { DOCK_STATUS_STYLE, PRIORITY_STYLE, SEVERITY_STYLE, SHIP_STATUS_STYLE } from "@/lib/status";
 import {
@@ -36,7 +36,7 @@ import { DropdownContent, DropdownItem, DropdownMenu, DropdownSeparator, Dropdow
 import { PageIntro, ShipStatusBadge } from "@/components/common/Bits";
 import { DetailAside, DetailEmpty, WorkspaceSplit } from "@/components/layout/DetailPanel";
 import { RecommendationView, type AllocationDecision } from "@/components/operations/RecommendationView";
-import type { Recommendation, Ship } from "@/lib/types";
+import type { Assignment, Crane, Dock, Driver, Recommendation, Ship, Vehicle, Warehouse } from "@/lib/types";
 
 const STATUS_FILTERS = ["all", "approaching", "arrived", "docked", "unloading", "departed"] as const;
 
@@ -178,8 +178,72 @@ function BerthMiniMap({ currentDock }: { currentDock?: string | null }) {
   );
 }
 
+function formatAssignmentDescription(
+  assignment: Assignment,
+  ship: Ship,
+  resources: {
+    docks: Dock[];
+    cranes: Crane[];
+    vehicles: Vehicle[];
+    drivers: Driver[];
+    warehouses: Warehouse[];
+  },
+): string {
+  const kind = assignment.kind.toLowerCase();
+  const code = assignment.resource_code;
+
+  if (kind === "warehouse" || kind === "storage") {
+    const wh = resources.warehouses.find((item) => item.code === code);
+    if (!wh) return `Warehouse ${code} · ${titleCase(assignment.status)}`;
+    return `${fmtNumber(wh.capacity_teu)} TEU capacity · ${fmtNumber(wh.available)} TEU free · ${fmtNumber(wh.utilization, 0)}% utilised`;
+  }
+
+  if (kind === "truck" || kind === "vehicle") {
+    const truck = resources.vehicles.find((item) => item.code === code);
+    if (!truck) return `Truck ${code} · ${titleCase(assignment.status)}`;
+    const driverLabel = truck.driver_code
+      ? `Driver ${truck.driver_code}${truck.driver_name ? ` (${truck.driver_name})` : ""}`
+      : "No paired driver";
+    return `Truck ${truck.code} · ${titleCase(truck.status.replace(/_/g, " "))} · ${driverLabel}`;
+  }
+
+  if (kind === "driver") {
+    const driver = resources.drivers.find((item) => item.code === code);
+    if (!driver) return `Driver ${code} · ${titleCase(assignment.status)}`;
+    const vehicleLabel = driver.vehicle_code ? `Assigned ${driver.vehicle_code}` : "No assigned vehicle";
+    return `Driver ${driver.code} · ${titleCase(driver.duty_status.replace(/_/g, " "))} · ${vehicleLabel}`;
+  }
+
+  if (kind === "crane") {
+    const crane = resources.cranes.find((item) => item.code === code);
+    if (!crane) return `Crane ${code} · ${titleCase(assignment.status)}`;
+    const dockLabel = crane.dock_code ? `Dock ${crane.dock_code}` : "Unassigned";
+    return `Crane ${crane.code} · ${fmtNumber(crane.health, 0)}% health · ${fmtNumber(crane.capacity_t, 0)} t lift · ${dockLabel}`;
+  }
+
+  if (kind === "dock" || kind === "berth") {
+    const dock = resources.docks.find((item) => item.code === code);
+    if (!dock) return `Berth ${code} · ${titleCase(assignment.status)}`;
+    const fitsVessel =
+      ship.vessel_length_m <= dock.max_length_m &&
+      ship.draft_m <= dock.max_draft_m &&
+      dock.allowed_cargo.includes(ship.cargo_type);
+    const cargoLabel = dock.allowed_cargo.map((c) => titleCase(c)).join(", ");
+    return `${titleCase(dock.status)} · ${dock.max_length_m} m LOA / ${dock.max_draft_m} m draft headroom · ${cargoLabel} · ${fitsVessel ? `Compatible with ${ship.code}` : `Incompatible with ${ship.code}`}`;
+  }
+
+  if (kind === "ship" || kind === "vessel") {
+    return `${titleCase(ship.cargo_type)} vessel · ${ship.vessel_length_m} m LOA · ${ship.draft_m} m draft · ${ship.dock_code ? `Berth ${ship.dock_code}` : "Unassigned"} (${titleCase(ship.status)})`;
+  }
+
+  return `${code} · ${titleCase(assignment.status)}`;
+}
+
 function ShipDetailPanel({ code, onClose, onAllocate }: { code: string | null; onClose: () => void; onAllocate: (code: string) => void }) {
   const { data, isLoading } = useShip(code);
+  const docksQuery = useDocks();
+  const resourcesQuery = useResources();
+  const warehousesQuery = useWarehouses();
 
   const invalidate = () => {
     queryClient.invalidateQueries();
@@ -329,7 +393,15 @@ function ShipDetailPanel({ code, onClose, onAllocate }: { code: string | null; o
                       </div>
                       <span className="shrink-0 font-mono text-2xs tabular-nums text-cyan-300">{assignment.score.toFixed(1)}</span>
                     </div>
-                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{assignment.explanation}</p>
+                    <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">
+                      {formatAssignmentDescription(assignment, ship, {
+                        docks: docksQuery.data?.items ?? [],
+                        cranes: resourcesQuery.data?.cranes ?? [],
+                        vehicles: resourcesQuery.data?.vehicles ?? [],
+                        drivers: resourcesQuery.data?.drivers ?? [],
+                        warehouses: warehousesQuery.data?.items ?? [],
+                      })}
+                    </p>
                   </div>
                 ))}
               </div>
