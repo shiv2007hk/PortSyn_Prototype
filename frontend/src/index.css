@@ -971,3 +971,25 @@
   border-color: var(--border-subtle);
   color: var(--text-primary);
 }
+
+/* ── Light-mode overrides for sections with dark video/image backgrounds ──
+   The Hero and FinalCta sit on dark imagery even in light mode, so text must
+   stay white/light rather than flipping to dark slate values. */
+
+.landing-page.theme-light #top,
+.landing-page.theme-light #about {
+  --slate-50: 244 248 252;
+  --slate-100: 230 238 245;
+  --slate-200: 205 218 228;
+  --slate-300: 180 198 213;
+  --slate-400: 145 168 185;
+  --slate-500: 127 152 171;
+  --slate-600: 95 120 138;
+  --slate-700: 65 88 104;
+  --line: 38 60 77;
+  --ink-850: 17 30 48;
+  --ink-800: 22 38 59;
+  --marine-400: 34 211 238;
+  --marine-500: 34 211 238;
+  --marine-600: 14 165 233;
+}

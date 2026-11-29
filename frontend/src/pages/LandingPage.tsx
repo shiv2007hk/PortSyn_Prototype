@@ -1054,14 +1054,14 @@ function FinalCta() {
         poster="/images/port-night.jpg"
         aria-hidden="true"
       >
-        <source src="/videos/portsync-cinematic-port.mp4" type="video/mp4" />
+        <source src="/videos/portsync-cta-port.mp4" type="video/mp4" />
       </video>
       <img src="/images/port-night.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover" loading="lazy" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--hero-overlay-start)_0%,var(--hero-overlay-mid)_48%,var(--hero-overlay-end)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[var(--hero-bottom-grad)] to-transparent" />
       <div className="landing-wrap relative px-5 sm:px-8 lg:px-12">
         <Reveal className="max-w-[620px]">
-          <SectionLabel tone={theme === "dark" ? "dark" : "light"}>Start synchronising</SectionLabel>
+          <SectionLabel tone="dark">Start synchronising</SectionLabel>
           <h2 className="editorial-title mt-5 text-[35px] text-slate-50 sm:text-[48px] lg:text-[52px]">
             Ready to build a smarter port?
           </h2>
