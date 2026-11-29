@@ -76,14 +76,22 @@ function NavBar() {
   const { theme, toggleTheme } = useLandingTheme();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#platform");
+  const lockUntilRef = useRef(0);
 
   useEffect(() => {
     const ids = NAV.map((item) => item.href.slice(1));
     const onScroll = () => {
+      if (Date.now() < lockUntilRef.current) return;
       let current = "#platform";
+      let bestTop = -Infinity;
       ids.forEach((id) => {
         const element = document.getElementById(id);
-        if (element && element.getBoundingClientRect().top <= 180) current = `#${id}`;
+        if (!element) return;
+        const top = element.getBoundingClientRect().top;
+        if (top <= 180 && top > bestTop) {
+          bestTop = top;
+          current = `#${id}`;
+        }
       });
       setActive(current);
     };
@@ -112,6 +120,10 @@ function NavBar() {
             <a
               key={item.href}
               href={item.href}
+              onClick={() => {
+                lockUntilRef.current = Date.now() + 700;
+                setActive(item.href);
+              }}
               className={cn(
                 "relative rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors",
                 scrolled
@@ -148,7 +160,7 @@ function NavBar() {
               scrolled ? "text-slate-500 hover:text-slate-100" : "text-white/70 hover:text-white",
             )}
           >
-            {user ? "Workspace" : "Login"}
+            Login
           </Link>
           <Link
             to={user ? "/app" : "/signup"}
@@ -159,7 +171,7 @@ function NavBar() {
                 : "bg-white text-[#102A43] hover:bg-[#EAF4FA]",
             )}
           >
-            {user ? "Open workspace" : "Get started"} <ArrowRight size={13} />
+            Get Started <ArrowRight size={13} />
           </Link>
           <button
             type="button"
@@ -195,10 +207,10 @@ function NavBar() {
               <span>{theme === "dark" ? "Light" : "Dark"}</span>
             </button>
             <Link to={user ? "/app" : "/login"} className="flex-1 rounded-lg border border-line px-3 py-2 text-center text-[12.5px] text-slate-200">
-              {user ? "Workspace" : "Log in"}
+              Login
             </Link>
             <Link to={user ? "/app" : "/signup"} className="flex-1 rounded-lg bg-marine-600 px-3 py-2 text-center text-[12.5px] font-medium text-ink-950">
-              {user ? "Open" : "Get started"}
+              Get Started
             </Link>
           </div>
         </div>
@@ -302,19 +314,19 @@ function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#platform"
-              className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#102A43] transition-all hover:-translate-y-0.5 hover:bg-[#EAF4FA]"
-            >
-              Explore platform
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
             <Link
               to="/signup"
+              className="group inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-[13px] font-semibold text-[#102A43] transition-all hover:-translate-y-0.5 hover:bg-[#EAF4FA]"
+            >
+              Get Started
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <a
+              href="#platform"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-5 text-[13px] font-medium text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/10"
             >
-              Get started
-            </Link>
+              Explore Platform
+            </a>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-[#7FA6BC]">
